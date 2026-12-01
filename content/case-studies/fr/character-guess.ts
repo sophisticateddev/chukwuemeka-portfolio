@@ -1,9 +1,69 @@
 import type { CaseStudy } from "@/lib/case-study";
 import { characterGuess } from "../character-guess";
+import { phone, screen, wide } from "../character-guess-media";
 
-const img = (name: string) => `/images/work/character-guess/${name}.jpg`;
+const host = phone("multiplayer-host", "Le multijoueur sur le téléphone de l’hôte : création d’un salon, arrivée d’un joueur, puis les deux devinent le personnage", "Hôte");
+const friend = phone("multiplayer-guest", "Le multijoueur sur le deuxième téléphone : rejoindre avec le code du salon et taper une réponse", "Ami");
+const daily = phone("daily", "Le défi du jour : l’ouvrir, répondre à la première question, voir la carte suivante, puis la dernière réponse et le score");
+const whoAmI = phone("whoami", "Qui suis-je? : le premier indice, le chrono qui s’écoule, un deuxième indice et la réponse");
+const levelUp = phone("levelup", "Montée de niveau : ouvrir un niveau sur la carte, le terminer et débloquer le suivant");
+const league = phone("league", "Le tableau de la ligue de la semaine, puis l’écran du vainqueur en fin de semaine");
+const theme = phone("theme", "La même carte des niveaux et la même question qui passent du thème sombre au thème clair");
+const desktop = wide("desktop", "La fenêtre du jeu qui s’élargit du téléphone à l’ordinateur, où la barre du bas devient une barre latérale");
+const hero = wide("hero", "L’accueil du jeu sur ordinateur : choisir Football, une carte arrive, puis deux bonnes réponses");
+const heroPhone = phone("hero-phone", "Le jeu sur téléphone : ouvrir un niveau de physique sur la carte, une carte arrive, puis deux bonnes réponses");
+const round = phone("round", "Choisir Crypto sur l’accueil, répondre à la première carte, puis à la dernière, avec le score et une invitation à créer un compte");
+const guest = phone("guest", "La carte Football d’un invité avec des niveaux verrouillés, la fin du deuxième niveau gratuit, puis la page d’inscription pour le troisième");
+const topics = phone("topics", "Passer de la carte des niveaux Bible à celle du football, qui a ses propres rangs et niveaux débloqués, puis revenir");
+const feedback = phone("feedback", "Une bonne réponse qui passe au vert, la carte suivante qui arrive, puis une mauvaise réponse en rouge avec la bonne affichée");
 
 export const characterGuessFr: CaseStudy = {
+  quickLook: {
+    headline: "La soirée de jeux en famille, en multijoueur.",
+    role: "Cofondateur et designer de produits. J’ai tout conçu de bout en bout et construit le front-end avec Claude Code.",
+    playable: { note: "Une petite reconstitution du vrai jeu, avec de vraies questions traduites. En ligne, les questions du jeu sont en anglais." },
+    clipsNote: "Enregistré dans le jeu, en anglais, avec des joueurs de démonstration.",
+    groups: [
+      {
+        title: "Trois façons de jouer",
+        layout: "ways",
+        scenes: [
+          { title: "Multijoueur", caption: "Partagez le code du salon, puis devinez le premier.", media: [host, friend] },
+          { title: "Défi du jour", caption: "Sept questions par jour et une série à garder.", media: [daily] },
+          { title: "Qui suis-je?", caption: "Cinq indices, une réponse. Devinez tôt, gagnez plus d’étoiles.", media: [whoAmI] },
+        ],
+      },
+      {
+        title: "Des raisons de revenir",
+        layout: "return",
+        scenes: [
+          { title: "Montée de niveau", caption: "Réussissez un niveau pour débloquer le suivant.", media: [levelUp] },
+          { title: "Ligue hebdomadaire", caption: "Terminez en tête et montez d’une ligue.", media: [league] },
+        ],
+      },
+      {
+        title: "Un système, tous les écrans",
+        layout: "system",
+        scenes: [
+          { title: "Clair et sombre", caption: "Les deux thèmes suivent le réglage de l’appareil.", media: [theme] },
+          { title: "Du téléphone à l’ordinateur", caption: "Sur grand écran, la barre du bas passe sur le côté.", media: [desktop] },
+        ],
+      },
+    ],
+    proof: {
+      results: [
+        { value: "100+", label: "joueurs bêta, tous par bouche-à-oreille" },
+        { value: "3 000+", label: "questions dans 6 thèmes en ligne" },
+        { value: "50", label: "niveaux par thème" },
+        { value: "320px–4K", label: "un seul design system adaptatif" },
+      ],
+      facts: [
+        { label: "J’ai conçu", value: "Le produit, chaque écran et le design system." },
+        { label: "J’ai construit avec l’IA", value: "Le front-end, avec Claude Code." },
+        { label: "Avec", value: "Patrick Aziken (backend et QA) et Gideon Idam (produit et marketing)." },
+      ],
+    },
+  },
   headline: "Une soirée de jeux en famille, devenue un jeu multijoueur en direct pour plus de 100 joueurs.",
   status: "Bêta en ligne",
   liveUrl: "https://characterguess.com",
@@ -15,29 +75,21 @@ export const characterGuessFr: CaseStudy = {
     did:
       "J’ai conçu le produit de bout en bout, puis construit le front-end avec Claude Code, en équipe avec nos responsables du backend et du produit, du prototype jusqu’à une application Web en ligne.",
     result:
-      "Un jeu en ligne et installable, avec 6 catégories, 3 langues et plus de 100 joueurs bêta, qui s’est fait connaître uniquement par le bouche-à-oreille.",
+      "Un jeu en ligne et installable, avec 6 thèmes, 50 niveaux chacun et plus de 100 joueurs bêta, qui s’est fait connaître uniquement par le bouche-à-oreille.",
   },
   metrics: [
     { value: "100+", label: "joueurs bêta, tous par bouche-à-oreille" },
-    { value: "3 000+", label: "questions dans 6 catégories en ligne" },
-    { value: "3", label: "langues : anglais, espagnol, français" },
+    { value: "3 000+", label: "questions dans 6 thèmes en ligne" },
+    { value: "50", label: "niveaux par thème" },
     { value: "320px–4K", label: "un seul design system adaptatif" },
   ],
-  hero: {
-    mobile: {
-      src: img("game-correct-mobile-dark"),
-      alt: "Character Guess sur un téléphone : une bonne réponse surlignée en vert avec une notification de succès Speed Demon",
-    },
-    desktop: {
-      src: img("landing-desktop-dark"),
-      alt: "Page d’accueil de Character Guess sur ordinateur avec une carte de démonstration jouable « Qui suis-je? »",
-    },
-  },
+  hero: { clip: hero, phoneClip: heroPhone },
+  clipsNote: "Enregistré dans le jeu, en anglais, avec des joueurs de démonstration.",
   meta: [
     { label: "Rôle", value: "Cofondateur · design produit et front-end (avec l’IA)" },
     { label: "Équipe", value: "Nous trois : design, ingénierie et produit" },
     { label: "Période", value: "août 2025 – aujourd’hui" },
-    { label: "Livraison", value: "Travail commencé en août 2025 · en ligne en juin 2026" },
+    { label: "Livraison", value: "Travail commencé en août 2025 · en ligne les 10 et 11 juillet 2026" },
     { label: "Plateforme", value: "Application Web installable (PWA) : mobile, tablette, ordinateur" },
   ],
 
@@ -46,6 +98,48 @@ export const characterGuessFr: CaseStudy = {
     body: [
       "Lors de nos soirées de jeux en famille, ma femme écrivait des citations et des indices sur des personnages, et nous devinions à tour de rôle qui les avait prononcés. Ça marchait à tous les coups. Enfants, adultes, cousins compétitifs : tout le monde se prenait au jeu, parce qu’un bon indice vous donne l’impression d’être malin à l’instant où ça fait tilt.",
       "Le problème, c’est que ça ne fonctionnait que dans cette pièce, et seulement si quelqu’un se chargeait d’écrire les indices. Je voulais capturer cette sensation dans quelque chose que n’importe qui pourrait ouvrir sur un téléphone, jouer en deux minutes et partager avec ses proches.",
+    ],
+  },
+
+  flows: {
+    takeaway: "Six moments qui en font un jeu, tel qu’on y joue aujourd’hui.",
+    items: [
+      {
+        title: "Choisir un thème, jouer une partie",
+        what: "On choisit l’un des six thèmes sur l’accueil et dix questions arrivent aussitôt sur un paquet de cartes. Sans compte.",
+        why: "Les gens voulaient jouer dès qu’on leur partageait un lien : la première partie précède donc toute inscription.",
+        media: [round],
+      },
+      {
+        title: "Défi du jour",
+        what: "Sept questions, choisies selon la date, qui se terminent par des étoiles, un score et une série.",
+        why: "Une courte partie qui change chaque jour donne une raison de revenir, et une série à protéger.",
+        media: [daily],
+      },
+      {
+        title: "Qui suis-je?",
+        what: "Les indices sur un personnage arrivent un par un, au rythme d’un chrono. On n’a droit qu’à une réponse.",
+        why: "On retrouve le moment « oh, je sais! » des soirées de jeux, et deviner tôt rapporte plus d’étoiles.",
+        media: [whoAmI],
+      },
+      {
+        title: "Multijoueur",
+        what: "Un joueur crée un salon et partage le code. Les autres le rejoignent sur leur propre téléphone, et chacun cherche à nommer en premier le personnage derrière la citation.",
+        why: "C’est la soirée de jeux d’origine, sans avoir besoin d’être dans la même pièce ni de quelqu’un pour écrire les indices.",
+        media: [host, friend],
+      },
+      {
+        title: "Montée de niveau",
+        what: "Un niveau réussi ouvre le suivant sur la carte, avec son propre nom de rang.",
+        why: "La progression se lit comme un chemin, pas comme une liste : on voit ce qu’on a fait et ce qui vient.",
+        media: [levelUp],
+      },
+      {
+        title: "Ligue hebdomadaire",
+        what: "Les joueurs s’affrontent dans de petits classements hebdomadaires. À la fin de la semaine, les premiers montent d’une ligue.",
+        why: "Un classement mondial unique ne motive que les meilleurs. De petites ligues offrent à chacun une course qu’il peut gagner.",
+        media: [league],
+      },
     ],
   },
 
@@ -111,12 +205,13 @@ export const characterGuessFr: CaseStudy = {
     takeaway: "Les décisions derrière les écrans. Chacune a sacrifié quelque chose, volontairement.",
     items: [
       {
-        title: "Laisser les invités jouer d’abord, avec une limite de 3 parties",
+        title: "Laisser les invités jouer d’abord, puis demander",
         context: "Les nouveaux joueurs arrivent souvent par un lien partagé dans une discussion de famille ou d’Église. Un mur d’inscription à ce moment-là tue le plaisir.",
         options: ["Exiger un compte dès le départ", "Jeu illimité pour les invités", "Jeu limité pour les invités, puis une raison de s’inscrire"],
-        choice: "Les invités ont droit à 3 parties complètes. Leur progression est enregistrée localement, avec une invitation discrète à créer un compte pour la conserver.",
-        why: "La barrière tombe à zéro, avec une raison claire et honnête de s’inscrire : ne pas perdre ce qu’on a gagné.",
-        tradeoff: "Plus de complexité : la progression d’un invité doit migrer proprement vers un nouveau compte, et les abus doivent être limités côté serveur.",
+        choice: "Au début, on proposait aux invités de s’inscrire après trois parties. Depuis août 2026, ils ont deux niveaux gratuits par thème, plus le multijoueur, et un compte gratuit ouvre le reste.",
+        why: "Commencer ne coûte rien : on peut essayer le jeu d’abord. Le changement d’août visait les inscriptions : quand tout était ouvert, les invités se sentaient à l’aise et ne voyaient aucune raison de créer un compte.",
+        tradeoff: "Plus de complexité : la progression d’un invité doit passer à un nouveau compte, et le défi du jour et Qui suis-je? en demandent désormais un.",
+        illustration: { caption: "La fin du deuxième niveau gratuit mène au troisième.", clip: guest },
       },
       {
         title: "Rester un quiz, pas un jeu de dessin",
@@ -139,12 +234,14 @@ export const characterGuessFr: CaseStudy = {
         choice: "Un système de tokens sémantiques (surface en verre, bordure, séparateur, texte d’emphase haute, moyenne et faible) qui se résout selon le thème.",
         why: "Les composants ne se soucient plus du thème. Le mode clair est passé d’une réécriture à un simple changement de tokens.",
         tradeoff: "Une migration ponctuelle sur tous les écrans, mais chaque composant depuis se construit plus vite.",
+        illustration: { caption: "Les mêmes écrans, selon le réglage de l’appareil.", clip: theme },
       },
       {
-        title: "Une progression distincte pour chaque catégorie",
+        title: "Une progression distincte pour chaque thème",
         context: "Avec un score d’XP unique, une Légende de la Bible commencerait aussi le football en Légende, ce qui vide une nouvelle catégorie de son sens.",
         choice: "Des XP séparés par catégorie, avec des noms de rang assortis au thème (de Seeker à Legend pour la Bible, de Rookie à Legend pour le football).",
         why: "Chaque nouvelle catégorie devient un nouveau parcours, et c’est exactement ce qui pousse à explorer.",
+        illustration: { caption: "Changer de thème change toute la carte : rangs, étoiles et niveaux débloqués.", clip: topics },
       },
       {
         title: "Générer le son en code, pas en fichiers audio",
@@ -160,27 +257,30 @@ export const characterGuessFr: CaseStudy = {
     takeaway: "La V1 n’est pas arrivée terminée. Voici ce qui a changé en cours de route, et pourquoi.",
     items: [
       { date: "août 2025", title: "Un prototype en quelques jours", body: "Une première version jouable générée avec un constructeur d’applications IA, pour tester la boucle de jeu lors de nos soirées avant d’investir dans le design." },
-      { date: "mars 2026", title: "Ouvrir la porte", body: "Jeu en invité limité à 3 parties, plus le consentement parental pour les jeunes joueurs." },
+      { date: "mars 2026", title: "Ouvrir la porte", body: "Jeu en invité avec une invitation à s’inscrire après trois parties, plus le consentement parental pour les jeunes joueurs." },
       { date: "avr. 2026", title: "Rendre le jeu équitable", body: "Les scores, les pièces et le multijoueur sont passés à une logique vérifiée par le serveur pour empêcher la triche, tout en laissant les invités rejoindre des salons. Des plafonds quotidiens de pièces ont mis fin à l’accumulation abusive." },
       { date: "avr. 2026", title: "Geler et stabiliser", body: "Gel des fonctionnalités de la V1 au sprint 11; le format quiz conservé; le carnet de produit transféré à la V2." },
+      { date: "mai 2026", title: "Maîtriser la plateforme", body: "Passage d’un backend hébergé à notre propre API et base de données, pour que la plateforme puisse évoluer sans limites imposées par un fournisseur." },
       { date: "mai 2026", title: "Des mises en production fiables", body: "Des environnements distincts de développement, de bêta et de production, la surveillance des erreurs, et un parcours de réinitialisation du mot de passe plus clair." },
-      { date: "juin 2026", title: "La refonte", body: "Un langage visuel en cartes de verre, des thèmes clair et sombre, la catégorie football, des ligues hebdomadaires, des notifications et une application qui se met à jour toute seule." },
-      { date: "juil. 2026", title: "Maîtriser la plateforme", body: "Passage d’un backend hébergé à notre propre API et base de données, pour que la plateforme puisse évoluer vers la V2 sans limites imposées par un fournisseur." },
+      { date: "juin 2026", title: "La refonte", body: "Un langage visuel en cartes de verre, des thèmes clair et sombre, le football, des ligues hebdomadaires, des notifications et une application qui se met à jour toute seule." },
+      { date: "juil. 2026", title: "La version 1.0 en ligne", body: "La première version étiquetée a été mise en production les 10 et 11 juillet." },
+      { date: "août 2026", title: "Six thèmes, nouvelles règles", body: "Ajout des thèmes Crypto, Musique, Littérature et Physique, de deux niveaux gratuits par thème pour les invités, des vies et de ligues en petits groupes hebdomadaires." },
+      { date: "oct. 2026", title: "Un jeu qui ressemble à un jeu", body: "Les niveaux sont passés à un paquet de cartes, l’accueil s’ouvre sur une partie ouverte à tous, et les ligues ont gagné un écran du vainqueur." },
     ],
   },
 
   mobile: {
-    takeaway: "Conçu pour le pouce : tout ce qui compte se trouve dans la moitié inférieure de l’écran.",
+    takeaway: "Conçu pour le pouce : la navigation et les réponses sont à portée d’une seule main.",
     intro:
       "La plupart des joueurs sont sur téléphone, souvent d’une main, sur un canapé ou en groupe. La navigation se trouve dans une barre en bas, les réponses sont des cibles pleine largeur, et les retours sont instantanés et lisibles à bout de bras. Les captures d’écran sont en anglais.",
     shots: [
-      { src: img("levels-mobile-dark"), alt: "Carte des niveaux montrant le parcours du joueur, de Seeker I aux niveaux Learner", caption: "Votre parcours : la progression est un chemin, pas une liste." },
-      { src: img("game-question-mobile-dark"), alt: "Une question avec une barre de compte à rebours, un multiplicateur de vitesse et quatre réponses possibles", caption: "Un indice, un chrono et quatre grandes cibles de réponse." },
-      { src: img("game-correct-mobile-light"), alt: "Bonne réponse en mode clair avec une référence biblique et une notification de succès", caption: "Un retour instantané, avec la source." },
-      { src: img("results-mobile-dark"), alt: "Carte Niveau débloqué pour Seeker II", caption: "Les petites victoires, célébrées." },
-      { src: img("leaderboard-mobile-dark"), alt: "Classement flouté pour les invités avec une invitation à se connecter", caption: "Les invités voient ce qu’ils pourraient débloquer." },
-      { src: img("lobby-mobile-dark"), alt: "Salon multijoueur pour lancer une partie ou rejoindre avec un code", caption: "Le multijoueur en deux touches." },
-      { src: img("achievements-mobile-dark"), alt: "Grille de succès avec des badges verrouillés et en cours", caption: "Des objectifs pour chaque style de jeu." },
+      { src: screen("map-mobile-dark"), alt: "La carte des niveaux Bible avec une série de quatre jours, le défi du jour, Qui suis-je? et des niveaux étoilés", caption: "Votre parcours : un chemin, pas une liste." },
+      { src: screen("question-mobile-dark"), alt: "Une question sur une carte avec un compte à rebours, un multiplicateur de vitesse et quatre réponses", caption: "La question, le chrono et quatre grandes cibles." },
+      { src: screen("answer-mobile-light"), alt: "Une bonne réponse en mode clair, en vert, avec le passage biblique d’où elle vient", caption: "Un retour instantané, avec la source." },
+      { src: screen("league-mobile-dark"), alt: "Le tableau de la ligue Argent avec la zone de promotion et les jours restants", caption: "Une course hebdomadaire qu’on peut gagner." },
+      { src: screen("lobby-mobile-dark"), alt: "Salon multijoueur pour lancer une partie ou rejoindre avec un code", caption: "Le multijoueur en deux touches." },
+      { src: screen("achievements-mobile-dark"), alt: "Les succès, huit sur dix débloqués", caption: "Des objectifs pour chaque style de jeu." },
+      { src: screen("settings-mobile-dark"), alt: "Les réglages du son, des animations, des messages, des explications et du mode clair ou sombre", caption: "Son, animations et thème : à vous de choisir." },
     ],
   },
 
@@ -188,16 +288,16 @@ export const characterGuessFr: CaseStudy = {
     takeaway: "Sur les grands écrans, la navigation passe dans une barre latérale et le jeu reste centré.",
     intro:
       "Sous 1024 px, une barre en bas garde la navigation à portée de pouce. Au-delà, une barre latérale fixe prend le relais. La carte de question ne s’étire jamais sur un écran large : elle reste dans une colonne lisible, pour que vos yeux n’aient pas à voyager.",
+    illustration: { caption: "Une même mise en page, du téléphone à l’ordinateur.", clip: desktop },
     shots: [
-      { src: img("landing-desktop-dark"), alt: "Page d’accueil sur ordinateur avec des catégories et une démo jouable", caption: "Accueil : jouer une vraie question avant de s’inscrire." },
-      { src: img("levels-desktop-dark"), alt: "Carte des niveaux sur ordinateur avec navigation latérale en mode sombre", caption: "Navigation latérale à partir de 1024 px." },
-      { src: img("levels-desktop-light"), alt: "Carte des niveaux sur ordinateur en mode clair", caption: "Le même écran en mode clair, piloté par les tokens." },
-      { src: img("game-question-desktop-dark"), alt: "Écran de jeu sur ordinateur avec la question dans une colonne centrée", caption: "Mode concentration : une seule colonne lisible." },
+      { src: screen("map-desktop-dark"), alt: "Carte des niveaux sur ordinateur avec navigation latérale en mode sombre", caption: "Navigation latérale à partir de 1024 px." },
+      { src: screen("question-desktop-dark"), alt: "Carte de question sur ordinateur dans une colonne centrée", caption: "Mode concentration : une seule colonne lisible." },
+      { src: screen("map-desktop-light"), alt: "Carte des niveaux sur ordinateur en mode clair", caption: "Le même écran en mode clair, piloté par les tokens." },
     ],
   },
 
   designSystem: {
-    takeaway: "Un seul système de tokens alimente les deux thèmes, 8 points de rupture et chaque écran.",
+    takeaway: "Un seul système de tokens alimente les deux thèmes et chaque écran, du téléphone à l’ordinateur.",
     colors: [
       { name: "Violet", value: "#7C3AED", usage: "Actions principales, progression" },
       { name: "Magenta", value: "#D946EF", usage: "Partenaire de dégradé pour les mises en valeur" },
@@ -208,35 +308,42 @@ export const characterGuessFr: CaseStudy = {
       { name: "Erreur", value: "#EF4444", usage: "Mauvaises réponses, actions destructrices" },
     ],
     type: {
-      family: "Plus Jakarta Sans",
-      notes: "Une seule famille variable (200–800) pour tout. Chaleureuse en grand, lisible en petit, et une seule police à charger.",
+      family: "Fredoka et Nunito",
+      specimen: "fredoka",
+      notes: "Fredoka pour les titres et les chiffres, Nunito pour tout ce qui se lit. Chaleureux en grand, lisible en petit.",
     },
-    tokens: characterGuess.designSystem?.tokens,
+    tokens: characterGuess.designSystem?.tokens?.map((token) => ({
+      name: token.name,
+      light: token.light.replace(/^ink (\d+)%$/, "encre $1\u00a0%"),
+      dark: token.dark.replace(/^white (\d+)%$/, "blanc $1\u00a0%"),
+    })),
     components: [
+      { name: "Carte de question", states: ["Distribuée", "Ouverte", "Répondue", "Écartée"] },
       { name: "Option de réponse", states: ["Par défaut", "Appuyée", "Correcte", "Incorrecte", "Désactivée"] },
       { name: "Tuile de niveau", states: ["En cours", "Débloquée", "Terminée (1 à 3 étoiles)", "Verrouillée"] },
-      { name: "Carte d’indice", states: ["Masquée", "En cours de révélation", "Révélée", "Indice utilisé"] },
       { name: "Barre de temps", states: ["Calme", "Urgente", "Écoulée"] },
       { name: "Navigation", states: ["Barre du bas (mobile)", "Barre latérale (ordinateur)", "Tiroir Plus"] },
       { name: "Récompenses", states: ["Anneau de pièces", "Notification de succès", "Niveau débloqué", "Badge de ligue"] },
     ],
     motion:
-      "Plus de 15 animations nommées partagent une même courbe d’accélération élastique : arrivée de la question, apparition de la réponse, secousse en cas d’erreur, révélation du personnage, urgence du chrono. Toutes sont désactivées pour les personnes qui demandent moins d’animations à leur appareil.",
+      "Vingt animations nommées partagent une même courbe de décélération, dont l’arrivée de la question, la réaction à la réponse, les points, la révélation du personnage et le glissement des indices. La carte suivante arrive pendant que la précédente s’écarte. Quand un appareil demande moins d’animations, elles se réduisent à presque rien.",
+    motionIllustration: { caption: "Bonne réponse, carte suivante, mauvaise réponse.", clip: feedback },
   },
 
   accessibility: {
-    takeaway: "Construit selon les WCAG 2.2 AA, puis audité honnêtement pour cette étude de cas.",
+    takeaway: "Visé : les WCAG 2.2 AA. Puis un audit honnête pour cette étude de cas.",
     done: [
-      { title: "Des cibles qu’on peut vraiment toucher", body: "Chaque commande mesure au moins 44×44 px; les actions principales 48 px, avec 8 px entre les cibles." },
-      { title: "Clavier et focus", body: "Des contours de focus visibles, un lien d’évitement, un ordre de tabulation logique, et des fenêtres qui retiennent le focus et se ferment avec Échap." },
-      { title: "Lecteurs d’écran", body: "Des repères, un ordre de titres strict, des boutons libellés, et des annonces en direct pour les scores, les pièces et les notifications." },
-      { title: "Animations et son", body: "Les animations respectent le réglage de réduction des mouvements (les confettis deviennent un badge fixe), et le son ne se lance jamais tout seul." },
-      { title: "Des formulaires qui s’expliquent", body: "Les erreurs sont annoncées aux lecteurs d’écran et liées au champ concerné." },
+      { title: "Des cibles qu’on peut vraiment toucher", body: "Les commandes mesurent au moins 44×44 px, et les boutons de réponse au moins 48 px de haut." },
+      { title: "Lisible dans les deux thèmes", body: "Le texte trop pâle relevé par un audit précédent est corrigé : le texte secondaire atteint maintenant au moins 4,9:1." },
+      { title: "Clavier", body: "Des contours de focus visibles, un lien d’évitement sur les écrans principaux et un ordre de tabulation logique." },
+      { title: "Lecteurs d’écran", body: "Des boutons libellés et des annonces en direct pour les scores, les pièces et les étapes. Les erreurs de formulaire sont annoncées." },
+      { title: "Animations et son", body: "La réduction des mouvements raccourcit les animations et coupe les confettis en solo. Le son ne se lance jamais tout seul et peut être désactivé." },
     ],
     gaps: [
-      { title: "Le texte de faible emphase est trop pâle", body: "Notre token de texte le plus faible donne un contraste de 3,5:1 en mode sombre et de 2,4:1 en mode clair, sous le minimum de 4,5:1. La solution : le renforcer et le réserver au texte non essentiel." },
-      { title: "Le texte secondaire en mode clair", body: "Le texte d’emphase moyenne en mode clair est à 4,0:1. Le foncer légèrement l’amène au niveau AA sans coût visuel." },
-      { title: "Le repère de l’écran de jeu", body: "L’écran de jeu n’a pas de repère principal, donc le lien d’évitement n’a nulle part où atterrir. Une correction d’une ligne, désormais sur la liste." },
+      { title: "Repères de l’écran de question", body: "L’écran de jeu n’a ni repère principal, ni titre de page, ni lien d’évitement : au clavier ou avec un lecteur d’écran, impossible d’aller directement à la question. La correction : le même repère, le même titre et le même lien que sur les autres écrans." },
+      { title: "Focus du sélecteur de thème", body: "Le sélecteur de thème ne prend pas le focus clavier et ne se ferme pas avec Échap. La correction : en faire une vraie fenêtre de dialogue." },
+      { title: "Commandes imbriquées sur la carte", body: "Les cartes Défi du jour et Qui suis-je? placent un bouton dans un bouton, et la page a deux repères principaux. La correction : une seule commande par carte et un seul repère." },
+      { title: "Confettis en multijoueur", body: "Les confettis de fin de partie multijoueur s’affichent même pour les personnes qui demandent moins d’animations. La correction : la même vérification qu’en solo." },
     ],
   },
 
@@ -245,10 +352,10 @@ export const characterGuessFr: CaseStudy = {
     intro:
       "Character Guess a commencé comme un prototype généré par l’IA dans Lovable, puis est passé à Claude Code une fois que nous savions que le jeu valait la peine d’être bien construit. Je conçois dans le navigateur, je donne mes consignes à Claude en langage courant, et je traite tout ce qu’il écrit comme une demande de fusion venant d’un junior rapide et sûr de lui : utile, et assez souvent dans l’erreur pour que rien ne parte en production sans vérification.",
     stats: [
-      { value: "1 006", label: "commits dans le dépôt" },
-      { value: "735", label: "de ma main" },
-      { value: "512", label: "coécrits avec Claude" },
-      { value: "40", label: "fichiers de tests unitaires, plus des tests E2E Playwright" },
+      { value: "1 041", label: "commits dans la version en ligne (nov. 2026)" },
+      { value: "686", label: "de ma main" },
+      { value: "586", label: "coécrits avec Claude" },
+      { value: "56", label: "fichiers de tests unitaires, plus des tests E2E Playwright" },
     ],
     steps: [
       { title: "Prototyper pour apprendre", body: "Un prototype généré par l’IA nous a permis de tester la boucle de jeu lors de vraies soirées en quelques jours, avant de concevoir quoi que ce soit de soigné." },
@@ -256,7 +363,7 @@ export const characterGuessFr: CaseStudy = {
       { title: "Des composants issus du système", body: "Les nouvelles interfaces sont construites à partir des design tokens et des composants existants, jamais avec des couleurs ponctuelles. Un skill de projet indique à Claude les pièges avant qu’il écrive une ligne : le z-index de la barre du bas, la hauteur des panneaux sur les petits téléphones, et ne jamais calculer les pièces ou les vies côté client." },
       { title: "Reproduire, puis corriger", body: "Claude doit reproduire un bogue avant de le corriger, retrouver son origine dans l’historique git et expliquer la cause dans le commit. La plupart des commits de correction se lisent comme un court rapport d’incident." },
       { title: "Vérifier dans le navigateur", body: "Une vérification de types réussie ne suffit pas. Les changements sont vérifiés en direct dans le navigateur, sur les vrais parcours, avant d’être considérés comme terminés." },
-      { title: "Relire et publier", body: "Patrick relit les changements backend et d’infrastructure. L’intégration continue bloque les fusions sur la vérification des types, le lint, le lint des traductions, les tests unitaires et les tests E2E Playwright, puis les versions passent du développement à la bêta, puis à la production." },
+      { title: "Relire et publier", body: "Patrick relit les changements backend et d’infrastructure. Chaque envoi sur la branche de développement lance la vérification des types, le lint, la vérification des traductions, les tests unitaires et les parcours Playwright avant le déploiement. Les versions passent ensuite à la bêta, puis à la production." },
     ],
     setup: [
       {
@@ -272,7 +379,7 @@ export const characterGuessFr: CaseStudy = {
         items: [
           "TypeScript strict côté front-end et backend, vérifié en intégration continue",
           "Des tests unitaires pour la logique de jeu et les affirmations de contenu, Playwright pour les vrais parcours utilisateurs",
-          "Un lint des traductions pour que l’anglais, l’espagnol et le français ne divergent jamais",
+          "Une vérification qui échoue s’il manque du texte en espagnol ou en français (le sélecteur de langue est désactivé pour l’instant)",
         ],
       },
       {
@@ -289,7 +396,7 @@ export const characterGuessFr: CaseStudy = {
         title: "Elle annonçait des catégories qui n’existent pas",
         wrong: "Les textes de la page d’accueil et les métadonnées de recherche écrits par l’IA promettaient Histoire, Géographie et Sciences. Aucune n’était jouable, et Sciences n’existait même pas.",
         caught: "J’ai vérifié chaque chiffre et chaque catégorie annoncés sur la page par rapport aux données de l’API en direct, ligne par ligne.",
-        guardrail: "Un test fait désormais échouer l’intégration continue si le texte nomme une catégorie qui n’est pas en ligne. C’est l’extrait ci-dessous.",
+        guardrail: "Un test fait désormais échouer l’intégration continue si la description pour les moteurs de recherche nomme une catégorie qui n’est pas en ligne. C’est l’extrait ci-dessous.",
       },
       {
         title: "Une correction de « sécurité des types » a cassé la passation d’hôte",
@@ -331,8 +438,8 @@ export const characterGuessFr: CaseStudy = {
     takeaway: "Un vrai produit, utilisé par de vraies personnes, construit par une équipe de trois.",
     items: [
       "En ligne sur characterguess.com avec plus de 100 joueurs bêta, venus uniquement par le bouche-à-oreille",
-      "6 catégories en ligne, 450 personnages, plus de 3 000 questions et 3 langues",
-      "Installable sur n’importe quel téléphone, avec prise en charge hors ligne et mises à jour automatiques",
+      "6 thèmes en ligne, 450 personnages, plus de 3 000 questions et 50 niveaux par thème",
+      "Installable comme une application sur téléphone, avec des mises à jour automatiques",
       "Une chaîne de mise en production fiable, avec des environnements distincts de développement, de bêta et de production",
       "Des retours toujours positifs de la part de familles, de groupes d’Église et de fans de football",
     ],
@@ -346,7 +453,7 @@ export const characterGuessFr: CaseStudy = {
       "Livrer moins, plus tôt. Le gel des fonctionnalités a amélioré le produit plus que n’importe quelle fonctionnalité ajoutée.",
       "Commencer par les tokens. Le passage au mode clair n’aurait rien coûté si les tokens sémantiques avaient existé dès le premier écran.",
       "L’IA rend la construction rapide; ce sont les décisions qui la rendent bonne. Le journal des décisions écrit a compté autant que le code.",
-      "Auditer son propre travail. Rédiger cette étude de cas a fait ressortir des problèmes de contraste qui nous avaient échappé, désormais en tête de la liste des corrections.",
+      "Auditer son propre travail. Les problèmes de contraste signalés dans la première version de cette étude sont corrigés; une nouvelle vérification en a trouvé quatre autres.",
     ],
     next: {
       title: "La V2 arrive",

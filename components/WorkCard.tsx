@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import Metric from "./Metric";
+import CardClip from "./CardClip";
 import type { Project } from "@/lib/data";
 import { localeHref } from "@/lib/i18n";
 import { useLocale } from "@/lib/useLocale";
@@ -28,7 +29,13 @@ export default function WorkCard({
   const cover = project.cover ?? project.details?.hero;
   const href = localeHref(locale, `/work/${project.slug}`);
 
-  const screen = (
+  // The lead card plays a recording: a desktop one, or a phone one where that would be too small to read
+  const screen = featured && project.cardClip ? (
+    <>
+      <CardClip {...project.cardClip.wide} shape="window" className="hidden sm:block" />
+      <CardClip {...project.cardClip.phone} shape="phone" className="sm:hidden" />
+    </>
+  ) : (
     <div
       className={`relative overflow-hidden rounded-2xl border border-line bg-raised ${
         featured ? "aspect-[16/10] md:aspect-[2/1]" : "aspect-[16/10]"
@@ -61,7 +68,7 @@ export default function WorkCard({
     return (
       <article className="group relative border-t border-ink/40 pt-6 md:pt-8">
         {screen}
-        <div className="mt-8 grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] md:gap-16">
+        <div className={`${project.cardClip ? "mt-3" : "mt-8"} grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] md:gap-16`}>
           <div>
             <p className="eyebrow">
               <span className="text-accent">{dict.work.featured}</span> · {project.category}

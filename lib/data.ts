@@ -34,6 +34,8 @@ export type Project = {
   highlight: { value: string; label: string };
   /** Card cover image; falls back to details.hero, then the highlight metric */
   cover?: string;
+  /** A short recording that plays on the lead card. Each still is the recording's first frame. */
+  cardClip?: { wide: { video: string; still: string }; phone: { video: string; still: string } };
   /** Rich, recruiter-focused case study. When present, it replaces the classic layout. */
   caseStudy?: CaseStudy;
   details?: {
@@ -75,7 +77,11 @@ export const workProjects: Project[] = [
     tags: ["Product design", "AI-built", "Design system"],
     color: "#1A1033",
     highlight: { value: "100+", label: "beta players, all word of mouth" },
-    cover: "/images/work/character-guess/landing-desktop-dark.jpg",
+    cover: "/images/work/character-guess/cover-home.jpg",
+    cardClip: {
+      wide: { video: "/videos/work/character-guess/hero.v1.mp4", still: "/images/work/character-guess/cover-home.jpg" },
+      phone: { video: "/videos/work/character-guess/hero-phone.v1.mp4", still: "/images/work/character-guess/cover-phone.jpg" },
+    },
     caseStudy: characterGuess,
   },
   {
@@ -470,7 +476,7 @@ export const experience = [
     location: "Remote, UK",
     period: "Aug 2025 — Present",
     description:
-      "Co-founded a live multiplayer quiz game and lead product design end to end, from research and the design system to every screen. I build the front end with Claude Code, working with a backend engineer and a product manager. 100+ beta players by word of mouth, 3,000+ questions across 6 categories and 3 languages.",
+      "Co-founded a live multiplayer quiz game and lead product design end to end, from research and the design system to every screen. I build the front end with Claude Code, working with a backend engineer and a product manager. 100+ beta players by word of mouth, 3,000+ questions across 6 topics, with 50 levels in each.",
   },
   {
     id: 1,

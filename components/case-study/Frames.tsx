@@ -22,10 +22,6 @@ export function PhoneFrame({
         <Image src={shot.src} alt={shot.alt} fill priority={priority} sizes={sizes} className="object-cover object-top" />
         <ZoomTrigger shot={shot} />
       </div>
-      <span
-        aria-hidden="true"
-        className="absolute left-1/2 top-3.5 h-4 w-20 -translate-x-1/2 rounded-full bg-[#050506]"
-      />
     </div>
   );
 }

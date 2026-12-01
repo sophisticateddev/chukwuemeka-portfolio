@@ -2,14 +2,16 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Shot } from "@/lib/case-study";
+import { PlayPauseIcon } from "./MotionToggle";
+import { mayAutoplay } from "./motionPreference";
 
 const MIN = 1;
 const MAX = 5;
 const STEP = 1.5;
 
 const copy = {
-  en: { open: "Enlarge screen", close: "Close", zoomIn: "Zoom in", zoomOut: "Zoom out", reset: "Fit to screen", hint: "Scroll or pinch to zoom, drag to move", prev: "Previous screen", next: "Next screen", of: "of" },
-  fr: { open: "Agrandir l’écran", close: "Fermer", zoomIn: "Zoom avant", zoomOut: "Zoom arrière", reset: "Ajuster à l’écran", hint: "Molette ou pincement pour zoomer, glisser pour déplacer", prev: "Écran précédent", next: "Écran suivant", of: "sur" },
+  en: { open: "Enlarge screen", close: "Close", zoomIn: "Zoom in", zoomOut: "Zoom out", reset: "Fit to screen", hint: "Scroll or pinch to zoom, drag to move", play: "Play clip", pause: "Pause clip", prev: "Previous screen", next: "Next screen", of: "of" },
+  fr: { open: "Agrandir l’écran", close: "Fermer", zoomIn: "Zoom avant", zoomOut: "Zoom arrière", reset: "Ajuster à l’écran", hint: "Molette ou pincement pour zoomer, glisser pour déplacer", play: "Lire la vidéo", pause: "Mettre la vidéo en pause", prev: "Écran précédent", next: "Écran suivant", of: "sur" },
 };
 
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
@@ -18,7 +20,7 @@ const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n
  * Fills its (relatively positioned) parent with a button that opens the screen full size
  * in a modal viewer with zoom controls. Server components stay server components.
  */
-export default function ZoomTrigger({ shot }: { shot: Shot }) {
+export default function ZoomTrigger({ shot, chip = "bottom-right" }: { shot: Shot; chip?: "bottom-right" | "none" }) {
   const [open, setOpen] = useState(false);
   const btnRef = useRef<HTMLButtonElement>(null);
   const [gallery, setGallery] = useState<{ shots: Shot[]; start: number }>({ shots: [shot], start: 0 });
@@ -37,12 +39,13 @@ export default function ZoomTrigger({ shot }: { shot: Shot }) {
         data-zoom-src={shot.src}
         data-zoom-alt={shot.alt}
         data-zoom-caption={shot.caption ?? ""}
+        data-zoom-clip={shot.clip ?? ""}
         onClick={() => {
           // The screens in the same list (marked data-zoom-list) become one gallery, in page order.
           const me = btnRef.current!;
           const scope = me.closest("[data-zoom-list]") ?? document;
           const nodes = Array.from(scope.querySelectorAll<HTMLElement>("button[data-zoom-src]"));
-          const shots = nodes.map((n) => ({ src: n.dataset.zoomSrc!, alt: n.dataset.zoomAlt!, caption: n.dataset.zoomCaption || undefined }));
+          const shots = nodes.map((n) => ({ src: n.dataset.zoomSrc!, alt: n.dataset.zoomAlt!, caption: n.dataset.zoomCaption || undefined, clip: n.dataset.zoomClip || undefined }));
           setGallery({ shots, start: Math.max(0, nodes.indexOf(me)) });
           setOpen(true);
         }}
@@ -50,15 +53,15 @@ export default function ZoomTrigger({ shot }: { shot: Shot }) {
         aria-haspopup="dialog"
         className="group absolute inset-0 z-10 cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
       >
-        <span
+        {chip !== "none" && <span
           aria-hidden="true"
-          className="absolute bottom-2 right-2 flex h-9 w-9 items-center justify-center rounded-full bg-canvas/85 text-ink shadow-sm ring-1 ring-line backdrop-blur transition-opacity md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100"
+          className={`right-2 absolute bottom-2 flex h-9 w-9 items-center justify-center rounded-full bg-canvas/85 text-ink shadow-sm ring-1 ring-line backdrop-blur transition-opacity md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100`}
         >
           <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="10.5" cy="10.5" r="6" />
             <path d="m15 15 5 5M10.5 8v5M8 10.5h5" />
           </svg>
-        </span>
+        </span>}
       </button>
       {open && <Viewer shots={gallery.shots} start={gallery.start} t={t} onClose={() => setOpen(false)} />}
     </>
@@ -71,7 +74,25 @@ function Viewer({ shots, start, t, onClose }: { shots: Shot[]; start: number; t:
   const many = shots.length > 1;
   const dialogRef = useRef<HTMLDialogElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const imgRef = useRef<HTMLImageElement>(null);
+  const imgRef = useRef<HTMLImageElement & HTMLVideoElement>(null);
+  // A clip opens playing unless the visitor has asked for less motion or paused all clips
+  const [wantsPlay, setWantsPlay] = useState(true);
+  useEffect(() => {
+    const paused = (() => {
+      try {
+        return localStorage.getItem("motion-paused") === "1";
+      } catch {
+        return false;
+      }
+    })();
+    setWantsPlay(mayAutoplay() && !paused);
+  }, []);
+  useEffect(() => {
+    const v = imgRef.current;
+    if (!shot.clip || !v) return;
+    if (wantsPlay) v.play().catch(() => setWantsPlay(false));
+    else v.pause();
+  }, [shot.clip, wantsPlay, index]);
   const [view, setView] = useState({ scale: 1, x: 0, y: 0 });
   const go = useCallback(
     (d: number) => {
@@ -239,15 +260,30 @@ function Viewer({ shots, start, t, onClose }: { shots: Shot[]; start: number; t:
           }}
           className={`relative flex min-h-0 flex-1 touch-none select-none items-center justify-center overflow-hidden p-4 md:p-8 ${view.scale > 1 ? "cursor-grab active:cursor-grabbing" : "cursor-zoom-in"}`}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            ref={imgRef}
-            src={shot.src}
-            alt={shot.alt}
-            draggable={false}
-            style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})` }}
-            className="max-h-full max-w-full rounded-lg object-contain shadow-[0_30px_80px_-30px_var(--elev)] will-change-transform motion-safe:transition-transform motion-safe:duration-150 [&:active]:transition-none"
-          />
+          {shot.clip ? (
+            <video
+              key={shot.clip}
+              ref={imgRef}
+              src={shot.clip}
+              poster={shot.src}
+              aria-label={shot.alt}
+              muted
+              loop
+              playsInline
+              style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})` }}
+              className="max-h-full max-w-full rounded-lg object-contain shadow-[0_30px_80px_-30px_var(--elev)] will-change-transform motion-safe:transition-transform motion-safe:duration-150 [&:active]:transition-none"
+            />
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              ref={imgRef}
+              src={shot.src}
+              alt={shot.alt}
+              draggable={false}
+              style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})` }}
+              className="max-h-full max-w-full rounded-lg object-contain shadow-[0_30px_80px_-30px_var(--elev)] will-change-transform motion-safe:transition-transform motion-safe:duration-150 [&:active]:transition-none"
+            />
+          )}
         </div>
         {many && (
           <>
@@ -271,6 +307,11 @@ function Viewer({ shots, start, t, onClose }: { shots: Shot[]; start: number; t:
             </span>
           )}
           <div className="mx-auto flex items-center gap-1 md:mx-0">
+            {shot.clip && (
+              <button type="button" className={btn} onClick={() => setWantsPlay((p) => !p)} aria-label={wantsPlay ? t.pause : t.play}>
+                <PlayPauseIcon playing={wantsPlay} />
+              </button>
+            )}
             <button type="button" className={btn} onClick={() => zoomAt(1 / STEP)} disabled={view.scale <= MIN} aria-label={t.zoomOut}>
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M5 12h14" /></svg>
             </button>

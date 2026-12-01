@@ -1,8 +1,96 @@
 import type { CaseStudy } from "@/lib/case-study";
+import { phone, screen, wide } from "./character-guess-media";
 
-const img = (name: string) => `/images/work/character-guess/${name}.jpg`;
+const host = phone("multiplayer-host", "Multiplayer on the host’s phone: starting a room, a player joining, and both guessing the character", "Host");
+const friend = phone("multiplayer-guest", "Multiplayer on the second phone: joining with the room code and typing a guess", "Friend");
+const daily = phone("daily", "The Daily Challenge: opening it, answering the first question, the next card, then the last answer and the score");
+const whoAmI = phone("whoami", "Who Am I: the first clue, the timer running out, a second clue and the guess");
+const levelUp = phone("levelup", "Level up: opening a level from the map, finishing it and unlocking the next one");
+const league = phone("league", "The weekly league table, then the winner screen at the end of the week");
+const theme = phone("theme", "The same level map and question switching between dark and light themes");
+const desktop = wide("desktop", "The game’s window widening from a phone to a desktop, where the bottom bar turns into a sidebar");
+const hero = wide("hero", "The game’s home page on desktop: picking Football, a card dealing in, then two questions answered correctly");
+const heroPhone = phone("hero-phone", "The game on a phone: opening a physics level from the map, a card dealing in, then two questions answered correctly");
+const round = phone("round", "Picking Crypto on the home page, answering the first card, then the last one and the score, with an offer to create an account");
+const guest = phone("guest", "A guest’s Football map with later levels locked, the end of the second free level, and the sign-up page for the third");
+const topics = phone("topics", "Switching from the Bible level map to the Football one, which has its own ranks and unlocked levels, and back");
+const feedback = phone("feedback", "A right answer turning green, the next card flicking in, then a wrong answer turning red with the right one shown");
 
 export const characterGuess: CaseStudy = {
+  quickLook: {
+    headline: "Family game night, made multiplayer.",
+    role: "Co-founder and product designer. I designed it end to end and built the front end with Claude Code.",
+    playable: { note: "A small rebuild of the real game, with real questions." },
+    clipsNote: "Recorded from the game with demo players.",
+    groups: [
+      {
+        title: "Three ways to play",
+        layout: "ways",
+        scenes: [
+          {
+            title: "Multiplayer",
+            caption: "Share a room code, then race to name the character.",
+            media: [host, friend],
+          },
+          {
+            title: "Daily Challenge",
+            caption: "Seven questions a day, with a streak to keep alive.",
+            media: [daily],
+          },
+          {
+            title: "Who Am I?",
+            caption: "Five clues, one guess. Guess early for more stars.",
+            media: [whoAmI],
+          },
+        ],
+      },
+      {
+        title: "Reasons to come back",
+        layout: "return",
+        scenes: [
+          {
+            title: "Level up",
+            caption: "Pass a level to unlock the next one.",
+            media: [levelUp],
+          },
+          {
+            title: "Weekly league",
+            caption: "Finish near the top and move up a league.",
+            media: [league],
+          },
+        ],
+      },
+      {
+        title: "One system, every screen",
+        layout: "system",
+        scenes: [
+          {
+            title: "Light and dark",
+            caption: "Both themes follow the device’s own setting.",
+            media: [theme],
+          },
+          {
+            title: "Phone to desktop",
+            caption: "On wide screens, the bottom bar becomes a sidebar.",
+            media: [desktop],
+          },
+        ],
+      },
+    ],
+    proof: {
+      results: [
+        { value: "100+", label: "beta players, all word of mouth" },
+        { value: "3,000+", label: "questions across 6 live topics" },
+        { value: "50", label: "levels in each topic" },
+        { value: "320px–4K", label: "one responsive design system" },
+      ],
+      facts: [
+        { label: "I designed", value: "The product, every screen and the design system." },
+        { label: "I built with AI", value: "The front end, using Claude Code." },
+        { label: "With", value: "Patrick Aziken (backend and QA) and Gideon Idam (product and marketing)." },
+      ],
+    },
+  },
   headline:
     "Family game night, turned into a live multiplayer game for 100+ players.",
   status: "Live beta",
@@ -14,29 +102,21 @@ export const characterGuess: CaseStudy = {
     did:
       "I designed the product end to end, then built the front end with Claude Code alongside a backend engineer and a PM, from prototype to a live web app.",
     result:
-      "A live, installable game with 6 categories, 3 languages and 100+ beta players, grown entirely by word of mouth.",
+      "A live, installable game with 6 topics, 50 levels in each and 100+ beta players, grown entirely by word of mouth.",
   },
   metrics: [
     { value: "100+", label: "beta players, all word of mouth" },
-    { value: "3,000+", label: "questions across 6 live categories" },
-    { value: "3", label: "languages: English, Spanish, French" },
+    { value: "3,000+", label: "questions across 6 live topics" },
+    { value: "50", label: "levels in each topic" },
     { value: "320px–4K", label: "one responsive design system" },
   ],
-  hero: {
-    mobile: {
-      src: img("game-correct-mobile-dark"),
-      alt: "Character Guess on a phone: a correct answer highlighted in green with a Speed Demon achievement toast",
-    },
-    desktop: {
-      src: img("landing-desktop-dark"),
-      alt: "Character Guess landing page on desktop with a playable Who am I? demo card",
-    },
-  },
+  hero: { clip: hero, phoneClip: heroPhone },
+  clipsNote: "Recorded from the game with demo players.",
   meta: [
     { label: "Role", value: "Co-founder · product design & front-end (with AI)" },
     { label: "Team", value: "Three of us: design, engineering and product" },
     { label: "Timeline", value: "Aug 2025 – present" },
-    { label: "Shipped", value: "Work started Aug 2025 · live June 2026" },
+    { label: "Shipped", value: "Work started Aug 2025 · live 10–11 July 2026" },
     { label: "Platform", value: "Installable web app (PWA): mobile, tablet, desktop" },
   ],
 
@@ -45,6 +125,48 @@ export const characterGuess: CaseStudy = {
     body: [
       "On family game nights, my wife would write out quotes and clues about characters and we’d take turns guessing who said them. It never failed. Kids, adults, competitive cousins: everyone leaned in, because a good clue makes you feel clever the moment it clicks.",
       "The problem was that it only worked in that room, and only when someone did the work of writing clues. I wanted to bottle that feeling into something anyone could open on a phone, play in two minutes, and share with the people they love.",
+    ],
+  },
+
+  flows: {
+    takeaway: "Six moments that make it a game, as they play today.",
+    items: [
+      {
+        title: "Pick a topic, play a round",
+        what: "Choose one of six topics on the home page and ten questions deal straight onto a deck of cards. No account.",
+        why: "People wanted to play the moment someone shared a link, so the first round comes before any sign-up.",
+        media: [round],
+      },
+      {
+        title: "Daily Challenge",
+        what: "Seven questions, chosen by the date, ending in stars, a score and a streak.",
+        why: "A short round that changes every day gives people a reason to come back, and a streak worth protecting.",
+        media: [daily],
+      },
+      {
+        title: "Who Am I?",
+        what: "Clues about one character arrive one at a time, on a timer. You get a single guess.",
+        why: "It recreates the ‘oh, I know this!’ moment from game night, and guessing early earns more stars.",
+        media: [whoAmI],
+      },
+      {
+        title: "Multiplayer",
+        what: "One player starts a room and shares the code. Others join on their own phones, and everyone races to name the character behind the quote.",
+        why: "It’s the original game night, without needing the same room or someone to write the clues.",
+        media: [host, friend],
+      },
+      {
+        title: "Level up",
+        what: "Pass a level and the next one opens on the map, with its own rank name.",
+        why: "Progress reads as a path, not a list: you can see what you’ve done and what comes next.",
+        media: [levelUp],
+      },
+      {
+        title: "Weekly league",
+        what: "Players compete in small weekly tables. When the week ends, the top places move up a league.",
+        why: "One global leaderboard only motivates the top few. Smaller leagues give everyone a race they can win.",
+        media: [league],
+      },
     ],
   },
 
@@ -75,7 +197,7 @@ export const characterGuess: CaseStudy = {
       {
         name: "Patrick Aziken",
         role: "Backend, DevOps & QA",
-        owned: "APIs and database, deployment pipeline (dev → beta → production), monitoring, end-to-end testing.",
+        owned: "APIs and database, deployment pipeline from development to beta to production, monitoring, end-to-end testing.",
       },
       {
         name: "Gideon Idam",
@@ -111,12 +233,13 @@ export const characterGuess: CaseStudy = {
     takeaway: "The decisions behind the screens. Each one traded something, on purpose.",
     items: [
       {
-        title: "Let guests play first, with a 3-game limit",
+        title: "Let guests play first, then ask",
         context: "First-time players often arrive from a link shared in a family or church group chat. A sign-up wall at that moment kills the fun.",
         options: ["Require an account up front", "Unlimited guest play", "Limited guest play, then a reason to sign up"],
-        choice: "Guests get 3 full games. Progress is saved locally, with a gentle prompt to create an account and keep it.",
-        why: "It lowers the barrier to zero while giving a clear, honest reason to sign up: don’t lose what you’ve earned.",
-        tradeoff: "More complexity: guest progress has to migrate cleanly into a new account, and guest abuse needs server-side limits.",
+        choice: "At first, guests were asked to sign up after three games. Since August 2026 they get two free levels in each topic, plus multiplayer, and a free account opens the rest.",
+        why: "Starting costs nothing, so people can try the game first. The August change was about sign-ups: with everything open, guests felt comfortable and saw no need to create an account.",
+        tradeoff: "More complexity: guest progress has to move into a new account, and the Daily Challenge and Who Am I? now need one.",
+        illustration: { caption: "The second free level ends with the way to the third.", clip: guest },
       },
       {
         title: "Stay a quiz, not a drawing game",
@@ -139,12 +262,14 @@ export const characterGuess: CaseStudy = {
         choice: "A semantic token system (glass surface, border, divider, high, mid and low emphasis text) that resolves per theme.",
         why: "Components stopped caring which theme they were in. Light mode went from a rewrite to a token change.",
         tradeoff: "A one-off migration across every screen, but every component since has been faster to build.",
+        illustration: { caption: "The same screens, following the device’s own setting.", clip: theme },
       },
       {
-        title: "Separate progress for each category",
+        title: "Separate progress for each topic",
         context: "With one shared XP score, a Bible Legend would start football as a Legend too, which makes a new category meaningless.",
-        choice: "Separate XP per category, with rank names that match the theme (Seeker → Legend for Bible, Rookie → Legend for football).",
+        choice: "Separate XP per category, with rank names that match the theme (Seeker to Legend for Bible, Rookie to Legend for football).",
         why: "Every new category becomes a fresh journey, which is exactly what drives people to explore.",
+        illustration: { caption: "Switching topic swaps the whole map: ranks, stars and unlocked levels.", clip: topics },
       },
       {
         title: "Generate sound in code, not audio files",
@@ -160,42 +285,45 @@ export const characterGuess: CaseStudy = {
     takeaway: "V1 didn’t arrive finished. Here’s what changed along the way, and why.",
     items: [
       { date: "Aug 2025", title: "Prototype in days", body: "Generated a first playable version with an AI app builder to test the core loop at game night before investing in design." },
-      { date: "Mar 2026", title: "Open the door", body: "Guest play with a 3-game limit, plus parental consent for young players." },
+      { date: "Mar 2026", title: "Open the door", body: "Guest play with a sign-up prompt after three games, plus parental consent for young players." },
       { date: "Apr 2026", title: "Make it fair", body: "Scores, coins and multiplayer moved to server-verified logic so nobody can cheat, while guests can still join rooms. Daily coin limits stopped farming." },
       { date: "Apr 2026", title: "Freeze and stabilise", body: "V1 feature freeze at Sprint 11; kept the quiz format; backlog moved to V2." },
-      { date: "May 2026", title: "Reliable releases", body: "Separate dev, beta and production environments, error monitoring, and a clearer password reset flow." },
-      { date: "Jun 2026", title: "The redesign", body: "Glass-card design language, light and dark themes, football category, weekly leagues, notifications, and an app that updates itself." },
-      { date: "Jul 2026", title: "Own the platform", body: "Moved off a hosted backend to our own API and database, so the platform could grow into V2 without vendor limits." },
+      { date: "May 2026", title: "Own the platform", body: "Moved off a hosted backend to our own API and database, so the platform could grow without vendor limits." },
+      { date: "May 2026", title: "Reliable releases", body: "Separate development, beta and production environments, error monitoring and a clearer password reset flow." },
+      { date: "Jun 2026", title: "The redesign", body: "Glass-card design language, light and dark themes, football, weekly leagues, notifications, and an app that updates itself." },
+      { date: "Jul 2026", title: "Version 1.0 goes live", body: "The first tagged release reached production on 10–11 July." },
+      { date: "Aug 2026", title: "Six topics, new rules", body: "Added Crypto, Music, Literature and Physics, two free levels per topic for guests, lives, and leagues of small weekly groups." },
+      { date: "Oct 2026", title: "Play looks like play", body: "Levels moved onto a card deck, the home page opens on a round anyone can play, and leagues got a winner screen." },
     ],
   },
 
   mobile: {
-    takeaway: "Designed thumb-first: everything that matters sits in the bottom half of the screen.",
+    takeaway: "Designed thumb-first: navigation and answers sit within reach of one thumb.",
     intro: "Most players are on phones, often one-handed on a sofa or in a group. Navigation lives in a bottom bar, answers are full-width targets, and feedback is instant and readable at arm’s length.",
     shots: [
-      { src: img("levels-mobile-dark"), alt: "Level map showing the player's journey from Seeker I to Learner levels", caption: "Your journey: progress is a path, not a list." },
-      { src: img("game-question-mobile-dark"), alt: "A question with a countdown bar, speed multiplier and four answer options", caption: "Clue, timer and four big answer targets." },
-      { src: img("game-correct-mobile-light"), alt: "Correct answer in light mode with a scripture reference and achievement toast", caption: "Instant feedback, with the source." },
-      { src: img("results-mobile-dark"), alt: "Level unlocked card for Seeker II", caption: "Small wins, celebrated." },
-      { src: img("leaderboard-mobile-dark"), alt: "Leaderboard blurred for guests with a prompt to sign in", caption: "Guests see what they’d unlock." },
-      { src: img("lobby-mobile-dark"), alt: "Multiplayer lobby to start a new game or join with a code", caption: "Multiplayer in two taps." },
-      { src: img("achievements-mobile-dark"), alt: "Achievements grid with locked and in-progress badges", caption: "Goals for every play style." },
+      { src: screen("map-mobile-dark"), alt: "The Bible level map with a four-day streak, the Daily Challenge, Who Am I and levels with stars", caption: "Your journey: progress is a path, not a list." },
+      { src: screen("question-mobile-dark"), alt: "A question on a card with a countdown bar, speed multiplier and four answers", caption: "Question, timer and four big targets." },
+      { src: screen("answer-mobile-light"), alt: "A correct answer in light mode, marked in green, with the Bible passage it comes from", caption: "Instant feedback, with the source." },
+      { src: screen("league-mobile-dark"), alt: "The Silver League table with the promotion zone and days left", caption: "A weekly race you can win." },
+      { src: screen("lobby-mobile-dark"), alt: "Multiplayer lobby to start a new game or join with a code", caption: "Multiplayer in two taps." },
+      { src: screen("achievements-mobile-dark"), alt: "Achievements, eight of ten unlocked", caption: "Goals for every play style." },
+      { src: screen("settings-mobile-dark"), alt: "Settings for sound, animations, messages, explanations and light or dark mode", caption: "Sound, motion and theme are yours to set." },
     ],
   },
 
   web: {
     takeaway: "On larger screens, navigation moves to a sidebar and the game stays focused in the centre.",
     intro: "Below 1024px, a bottom bar keeps navigation in reach of thumbs. Above it, a fixed sidebar takes over. The question card never stretches across a wide screen; it stays in a readable column so your eyes don’t travel.",
+    illustration: { caption: "One layout reflowing from phone to desktop.", clip: desktop },
     shots: [
-      { src: img("landing-desktop-dark"), alt: "Desktop landing page with category chips and a playable demo", caption: "Landing: play a real question before signing up." },
-      { src: img("levels-desktop-dark"), alt: "Desktop level map with sidebar navigation in dark mode", caption: "Sidebar navigation from 1024px up." },
-      { src: img("levels-desktop-light"), alt: "Desktop level map in light mode", caption: "The same screen in light mode, driven by tokens." },
-      { src: img("game-question-desktop-dark"), alt: "Desktop game screen with the question in a centred column", caption: "Focus mode: one readable column." },
+      { src: screen("map-desktop-dark"), alt: "Desktop level map with sidebar navigation in dark mode", caption: "Sidebar navigation from 1024px up." },
+      { src: screen("question-desktop-dark"), alt: "Desktop question card in a centred column", caption: "Focus mode: one readable column." },
+      { src: screen("map-desktop-light"), alt: "Desktop level map in light mode", caption: "The same screen in light mode, driven by tokens." },
     ],
   },
 
   designSystem: {
-    takeaway: "One token system powers both themes, 8 breakpoints and every screen.",
+    takeaway: "One token system powers both themes and every screen, from phone to desktop.",
     colors: [
       { name: "Violet", value: "#7C3AED", usage: "Primary actions, progress" },
       { name: "Magenta", value: "#D946EF", usage: "Gradient partner for highlights" },
@@ -206,40 +334,43 @@ export const characterGuess: CaseStudy = {
       { name: "Error", value: "#EF4444", usage: "Wrong answers, destructive actions" },
     ],
     type: {
-      family: "Plus Jakarta Sans",
-      notes: "One variable family (200–800) for everything. Friendly at large sizes, legible at small ones, and only one font to load.",
+      family: "Fredoka and Nunito",
+      specimen: "fredoka",
+      notes: "Fredoka for headings and numbers, Nunito for everything you read. Friendly at large sizes, legible at small ones.",
     },
     tokens: [
       { name: "--glass-bg", light: "rgba(0,0,0,.04)", dark: "rgba(255,255,255,.06)" },
       { name: "--glass-border", light: "rgba(0,0,0,.09)", dark: "rgba(255,255,255,.10)" },
       { name: "--text-hi", light: "ink 92%", dark: "white 92%" },
-      { name: "--text-mid", light: "ink 55%", dark: "white 55%" },
+      { name: "--text-mid", light: "ink 70%", dark: "white 55%" },
     ],
     components: [
+      { name: "Question card", states: ["Dealing", "Open", "Answered", "Flicked away"] },
       { name: "Answer option", states: ["Default", "Pressed", "Correct", "Wrong", "Disabled"] },
       { name: "Level tile", states: ["Current", "Unlocked", "Completed (1–3 stars)", "Locked"] },
-      { name: "Clue card", states: ["Hidden", "Revealing", "Revealed", "Hint used"] },
       { name: "Timer bar", states: ["Calm", "Urgent", "Expired"] },
       { name: "Navigation", states: ["Bottom bar (mobile)", "Sidebar (desktop)", "More drawer"] },
       { name: "Rewards", states: ["Coin ring", "Achievement toast", "Level unlocked", "League badge"] },
     ],
     motion:
-      "15+ named animations share one elastic easing curve: question enter, answer pop, wrong-answer shake, character reveal, timer urgency. All of them are switched off for people who ask their device for less motion.",
+      "Twenty named animations share one ease-out curve, including question enter, answer feedback, points, character reveal and clue slide-in. The next card deals in as the last one flicks away. When a device asks for less motion, animations shrink to almost nothing.",
+    motionIllustration: { caption: "Right, next card, wrong.", clip: feedback },
   },
 
   accessibility: {
-    takeaway: "Built to WCAG 2.2 AA, then audited honestly for this case study.",
+    takeaway: "Aimed at WCAG 2.2 AA, then audited honestly for this case study.",
     done: [
-      { title: "Targets you can actually hit", body: "Every control is at least 44×44px; primary actions are 48px, with 8px between targets." },
-      { title: "Keyboard and focus", body: "Visible focus rings, a skip link, logical tab order, and dialogs that trap focus and close with Escape." },
-      { title: "Screen readers", body: "Landmarks, a strict heading order, labelled buttons, and live announcements for scores, coins and toasts." },
-      { title: "Motion and sound", body: "Animations respect reduced-motion settings (confetti becomes a static badge), and audio never auto-plays." },
-      { title: "Forms that explain themselves", body: "Errors are announced to screen readers and linked to the field they belong to." },
+      { title: "Targets you can actually hit", body: "Controls are at least 44×44px, and answer buttons at least 48px tall." },
+      { title: "Readable in both themes", body: "The faint text an earlier audit found has been fixed: secondary text now measures at least 4.9:1." },
+      { title: "Keyboard", body: "Visible focus rings, a skip link on the main screens and a logical tab order." },
+      { title: "Screen readers", body: "Labelled buttons and live announcements for scores, coins and milestones. Form errors are announced." },
+      { title: "Motion and sound", body: "Reduced-motion settings shorten animations and switch off solo confetti. Sound never auto-plays and can be turned off." },
     ],
     gaps: [
-      { title: "Low-emphasis text is too faint", body: "Our lowest text token measures 3.5:1 in dark mode and 2.4:1 in light mode, below the 4.5:1 minimum. The fix is to raise it and reserve it for non-essential text." },
-      { title: "Light-mode secondary text", body: "Mid-emphasis text in light mode is 4.0:1. Darkening it slightly brings it to AA with no visual cost." },
-      { title: "Game screen landmark", body: "The in-game screen is missing a main landmark, so the skip link has nowhere to land. A one-line fix, now on the list." },
+      { title: "Question screen landmarks", body: "The in-game screen has no main landmark, page heading or skip link, so keyboard and screen reader users can’t jump to the question. The fix: the same landmark, heading and skip link as the other screens." },
+      { title: "Topic picker focus", body: "The topic picker doesn’t take keyboard focus or close with Escape. The fix: build it as a proper dialog." },
+      { title: "Nested controls on the map", body: "The Daily Challenge and Who Am I? cards put a button inside a button, and the page has two main landmarks. The fix: make each card a single control and keep one landmark." },
+      { title: "Multiplayer confetti", body: "Confetti at the end of a multiplayer game still plays for people who ask for less motion. The fix: use the same check as solo play." },
     ],
   },
 
@@ -248,10 +379,10 @@ export const characterGuess: CaseStudy = {
     intro:
       "Character Guess started as an AI-generated prototype in Lovable, then moved to Claude Code once we knew the game was worth building properly. I design in the browser, brief Claude in plain language, and treat everything it writes as a pull request from a fast, confident junior: useful, and wrong often enough that nothing ships unverified.",
     stats: [
-      { value: "1,006", label: "commits in the repo" },
-      { value: "735", label: "of them mine" },
-      { value: "512", label: "co-authored with Claude" },
-      { value: "40", label: "unit test files, plus Playwright E2E" },
+      { value: "1,041", label: "commits in the live release (Nov 2026)" },
+      { value: "686", label: "of them mine" },
+      { value: "586", label: "co-authored with Claude" },
+      { value: "56", label: "unit test files, plus Playwright E2E" },
     ],
     steps: [
       { title: "Prototype to learn", body: "An AI-generated prototype let us test the core loop at real game nights within days, before designing anything polished." },
@@ -259,7 +390,7 @@ export const characterGuess: CaseStudy = {
       { title: "Components from the system", body: "New UI is built from the design tokens and existing components, never one-off colours. A project skill tells Claude the traps before it writes a line: the bottom-nav z-index, sheet heights on short phones, and never computing coins or lives on the client." },
       { title: "Reproduce, then fix", body: "Claude has to reproduce a bug before fixing it, find where it came from in git history, and explain the root cause in the commit. Most fix commits read like a short incident report." },
       { title: "Verify in the browser", body: "Passing type checks isn’t done. Changes are checked live in the browser, on the real flows, before they’re called finished." },
-      { title: "Review and release", body: "Patrick reviews backend and infrastructure changes. CI blocks merges on type checks, lint, translation lint, unit tests and Playwright E2E, then releases move from dev to beta to production." },
+      { title: "Review and release", body: "Patrick reviews backend and infrastructure changes. Every push to the development branch runs type checks, lint, translation checks, unit tests and Playwright journeys before it deploys. Releases then move to beta and on to production." },
     ],
     setup: [
       {
@@ -275,13 +406,13 @@ export const characterGuess: CaseStudy = {
         items: [
           "Strict TypeScript on frontend and backend, checked in CI",
           "Unit tests for game logic and content claims, Playwright for real user journeys",
-          "Translation linting so English, Spanish and French never drift apart",
+          "Translation checks that fail if Spanish or French is missing text (the language switcher is currently off)",
         ],
       },
       {
         title: "Safe releases",
         items: [
-          "Separate dev, beta and production environments with their own databases",
+          "Separate development, beta and production environments with their own databases",
           "Idempotent, checksummed migrations that fail fast before a deploy",
           "Sentry error tracking and a GitHub release only after production is verified",
         ],
@@ -292,7 +423,7 @@ export const characterGuess: CaseStudy = {
         title: "It advertised categories that don’t exist",
         wrong: "AI-written landing copy and search metadata promised History, Geography and Science. None were playable, and Science didn’t exist at all.",
         caught: "I audited every number and category claim on the page against live API data, line by line.",
-        guardrail: "A test now fails CI if the copy names a category that isn’t live. It’s the snippet below.",
+        guardrail: "A test now fails CI if the search description names a category that isn’t live. It’s the snippet below.",
       },
       {
         title: "A ‘type safety’ fix broke host handover",
@@ -336,9 +467,9 @@ export const characterGuess: CaseStudy = {
     takeaway: "A real product, used by real people, built by a team of three.",
     items: [
       "Live at characterguess.com with 100+ beta players, grown entirely by word of mouth",
-      "6 live categories, 450 characters, 3,000+ questions and 3 languages",
-      "Installable on any phone with offline support and self-updating releases",
-      "Reliable release pipeline with separate dev, beta and production environments",
+      "6 live topics, 450 characters, 3,000+ questions and 50 levels in each topic",
+      "Installable as an app on phones, with updates that apply themselves",
+      "A release pipeline with separate development, beta and production environments",
       "Consistently positive feedback from families, church groups and football fans",
     ],
   },
@@ -351,7 +482,7 @@ export const characterGuess: CaseStudy = {
       "Ship less, sooner. The feature freeze improved the product more than any feature we added.",
       "Start with tokens. The light-mode retrofit would have been free if semantic tokens existed from the first screen.",
       "AI makes building fast; decisions make it good. The written decision log mattered as much as the code.",
-      "Audit your own work. Writing this case study surfaced contrast gaps we’d missed, now first on the fix list.",
+      "Audit your own work. The contrast gaps this case study first listed are fixed; checking it again found four new ones.",
     ],
     next: {
       title: "V2 is coming",

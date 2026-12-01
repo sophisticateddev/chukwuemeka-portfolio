@@ -369,6 +369,7 @@ export default function PageReader() {
   return (
     <div
       data-reader-skip
+      data-floating={open ? undefined : ""}
       // On phones the open panel sits above the back-to-top button rather than under it
       className={`fixed left-3 z-40 md:bottom-8 md:left-8 ${open ? "bottom-20" : "bottom-5"}`}
     >

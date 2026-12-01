@@ -170,7 +170,7 @@ export const experienceFr: Record<number, ExperienceText> = {
     location: "À distance, Royaume-Uni",
     period: "août 2025 — aujourd’hui",
     description:
-      "Cofondateur d’un quiz multijoueur en direct, je dirige le design produit de bout en bout, de la recherche et du design system jusqu’à chaque écran. Je construis le front-end avec Claude Code, avec un ingénieur backend et un chef de produit. Plus de 100 joueurs bêta par bouche-à-oreille, plus de 3 000 questions dans 6 catégories et 3 langues.",
+      "Cofondateur d’un quiz multijoueur en direct, je dirige le design produit de bout en bout, de la recherche et du design system jusqu’à chaque écran. Je construis le front-end avec Claude Code, avec un ingénieur backend et un chef de produit. Plus de 100 joueurs bêta par bouche-à-oreille, plus de 3 000 questions dans 6 thèmes de 50 niveaux chacun.",
   },
   1: {
     role: "Designer de produits",

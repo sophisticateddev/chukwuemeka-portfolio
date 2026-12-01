@@ -8,6 +8,8 @@ const paths = [
   { path: "/work", priority: 0.7 },
   { path: "/writing", priority: 0.6 },
   ...workProjects.map((p) => ({ path: `/work/${p.slug}`, priority: 0.8 })),
+  // Projects with a Quick look keep the full story on its own page
+  ...workProjects.filter((p) => p.caseStudy?.quickLook).map((p) => ({ path: `/work/${p.slug}/full`, priority: 0.6 })),
   ...articles.filter((a) => !a.url).map((a) => ({ path: `/writing/${a.slug}`, priority: 0.5 })),
 ];
 

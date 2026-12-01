@@ -1,0 +1,36 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import type { Locale } from "@/lib/i18n";
+import { copy } from "./copy";
+import { STAGE } from "./stage";
+
+// Loads on its own after the page, so it doesn't slow the first view. Until then (or without JavaScript),
+// the space is already held, with a link to the live game. One per language, so each holds its own words.
+const load = (locale: Locale) =>
+  dynamic(() => import("./Round"), {
+    ssr: false,
+    loading: () => (
+      <div className={STAGE}>
+        <div className="m-auto text-center">
+          <h2 className="mx-auto max-w-[14ch] text-[2rem] font-semibold leading-[1.1] sm:text-[2.5rem]">{copy[locale].title}</h2>
+          <noscript>
+            <a href="https://characterguess.com/play" className="mt-6 inline-block text-lg font-semibold underline">
+              {copy[locale].liveFallback}
+            </a>
+          </noscript>
+        </div>
+      </div>
+    ),
+  });
+const rounds = { en: load("en"), fr: load("fr") };
+
+export default function Playable({ note, locale }: { note: string; locale: Locale }) {
+  const Round = rounds[locale];
+  return (
+    <section aria-label={copy[locale].region} data-reader-skip>
+      <Round locale={locale} />
+      <p className="mt-4 text-sm text-muted">{note}</p>
+    </section>
+  );
+}

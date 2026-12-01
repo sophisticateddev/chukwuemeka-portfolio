@@ -182,6 +182,7 @@ const en = {
   caseStudy: {
     sections: {
       origin: "Origin",
+      flows: "How it plays",
       context: "Problem & context",
       team: "Role & team",
       insights: "Research & insights",
@@ -234,6 +235,14 @@ const en = {
     comingNext: "Coming next",
     next: "Next case study",
     onThisPage: "On this page",
+    versions: "Case study version",
+    quickLook: "Quick look",
+    fullStory: "Full story",
+    readFull: "Read the full story",
+    readFullNote: "The decisions, the trade-offs and how it was built",
+    playLive: "Play the live game",
+    whatHappens: "What happens",
+    whyThisWay: "Why it works this way",
     shareAlt: (title: string) => `${title} case study`,
   },
   article: {
@@ -433,6 +442,7 @@ const fr: Dictionary = {
   caseStudy: {
     sections: {
       origin: "Origine",
+      flows: "Comment on joue",
       context: "Problème et contexte",
       team: "Rôle et équipe",
       insights: "Recherche et enseignements",
@@ -485,6 +495,14 @@ const fr: Dictionary = {
     comingNext: "À venir",
     next: "Étude de cas suivante",
     onThisPage: "Sur cette page",
+    versions: "Version de l’étude de cas",
+    quickLook: "Aperçu",
+    fullStory: "Version complète",
+    readFull: "Lire la version complète",
+    readFullNote: "Les décisions, les compromis et la façon dont je l’ai construit",
+    playLive: "Jouer en ligne",
+    whatHappens: "Ce qui se passe",
+    whyThisWay: "Pourquoi ça fonctionne ainsi",
     shareAlt: (title) => `Étude de cas : ${title}`,
   },
   article: {

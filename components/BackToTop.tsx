@@ -29,6 +29,7 @@ export default function BackToTop() {
         <motion.button
           type="button"
           onClick={toTop}
+          data-floating=""
           aria-label={dict.backToTop}
           initial={{ opacity: 0, y: 16, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}

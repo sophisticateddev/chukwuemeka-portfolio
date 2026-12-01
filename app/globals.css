@@ -116,6 +116,13 @@
   }
 }
 
+/* While someone plays a round, floating buttons would cover the answers on small screens */
+@media (max-width: 1023px) {
+  :root[data-playing] [data-floating] {
+    visibility: hidden;
+  }
+}
+
 /* People who ask for more contrast get stronger secondary text and borders */
 @media (prefers-contrast: more) {
   :root {

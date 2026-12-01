@@ -51,6 +51,8 @@ const mono = JetBrains_Mono({
 // Count visits on the main domain with or without "www", whichever one Vercel treats as primary
 const bareHost = new URL(siteUrl).hostname.replace(/^www\./, "");
 const analyticsDomains = `${bareHost},www.${bareHost}`;
+// A local build takes "localhost" as its own domain, so it would report test visits. Leave analytics out.
+const analyticsId = bareHost === "localhost" ? "" : umamiWebsiteId;
 
 export function siteMetadata(locale: Locale): Metadata {
   const m = t(locale).meta;
@@ -102,7 +104,7 @@ export default function SiteShell({ locale, children }: { locale: Locale; childr
           <Footer locale={locale} />
           <BackToTop />
           {locale === "en" && <LanguageOffer />}
-          <Analytics websiteId={umamiWebsiteId} domain={analyticsDomains} />
+          <Analytics websiteId={analyticsId} domain={analyticsDomains} />
         </MotionProvider>
       </body>
     </html>

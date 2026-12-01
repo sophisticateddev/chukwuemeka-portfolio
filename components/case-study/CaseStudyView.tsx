@@ -1,15 +1,23 @@
+import { Fredoka } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import { Fragment, ReactNode } from "react";
 import Arrow from "@/components/Arrow";
 import Metric from "@/components/Metric";
-import type { CaseStudy } from "@/lib/case-study";
+import type { CaseStudy, Illustration } from "@/lib/case-study";
 import type { Project } from "@/lib/data";
+import Clip, { PHONE_WIDTH } from "./Clip";
 import { BrowserFrame, PhoneFrame } from "./Frames";
+import MotionToggle from "./MotionToggle";
+import NextCaseStudy from "./NextCaseStudy";
 import Toc from "./Toc";
+import ViewSwitch from "./ViewSwitch";
 import ZoomTrigger from "./ZoomTrigger";
 import Tag from "@/components/Tag";
 import { localeHref, t, type Locale } from "@/lib/i18n";
+
+/** Character Guess's display font, for its type sample only. Not preloaded, so other pages never fetch it. */
+const fredoka = Fredoka({ subsets: ["latin"], weight: ["600"], display: "swap", preload: false });
 
 /** A one-line-tall box, so an icon centres on the first line of the text beside it at any size or line height. */
 const LineIcon = ({ children }: { children: ReactNode }) => (
@@ -77,6 +85,17 @@ function Block({
   );
 }
 
+/** A recording with its caption, sized for where it sits: phones stay narrow, windows fill the column */
+function Illustrated({ item, locale, className = "" }: { item: Illustration; locale: Locale; className?: string }) {
+  const phone = item.clip.frame === "phone";
+  return (
+    <figure data-zoom-list className={`mx-auto w-full ${className}`} style={{ maxWidth: phone ? PHONE_WIDTH : undefined }}>
+      <Clip media={[item.clip]} locale={locale} sizes={phone ? undefined : "(min-width: 1024px) 900px, 100vw"} />
+      <figcaption className={`mt-4 text-sm text-muted ${phone ? "text-center" : ""}`}>{item.caption}</figcaption>
+    </figure>
+  );
+}
+
 export default function CaseStudyView({
   project,
   cs,
@@ -91,6 +110,7 @@ export default function CaseStudyView({
   const L = t(locale).caseStudy;
   const present: Record<keyof typeof L.sections, unknown> = {
     origin: cs.origin,
+    flows: cs.flows,
     context: cs.context,
     team: cs.team,
     insights: cs.insights,
@@ -126,13 +146,16 @@ export default function CaseStudyView({
       {/* ── Above the fold, set like a magazine feature: kicker, headline, deck, then the work ── */}
       <header>
         <div className="container-page pb-16 pt-28 md:pt-32">
-          <Link
-            href={localeHref(locale, "/work")}
-            className="group inline-flex min-h-[44px] items-center gap-2 text-sm text-muted transition-colors hover:text-ink"
-          >
-            <Arrow direction="left" className="transition-transform duration-300 ease-out motion-safe:group-hover:-translate-x-1" />{" "}
-            {L.allWork}
-          </Link>
+          <div className="flex flex-wrap items-center justify-between gap-x-6">
+            <Link
+              href={localeHref(locale, "/work")}
+              className="group inline-flex min-h-[44px] items-center gap-2 text-sm text-muted transition-colors hover:text-ink"
+            >
+              <Arrow direction="left" className="transition-transform duration-300 ease-out motion-safe:group-hover:-translate-x-1" />{" "}
+              {L.allWork}
+            </Link>
+            {cs.quickLook && <ViewSwitch slug={project.slug} view="full" locale={locale} />}
+          </div>
 
           <p className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs uppercase tracking-[0.14em] text-muted">
             <span className="text-ink">{project.title}</span>
@@ -174,6 +197,23 @@ export default function CaseStudyView({
           </div>
 
           {/* The work, full width */}
+          {cs.hero.clip ? (
+            <div className="mt-14 md:mt-16">
+              {/* Each has its own viewer list, and the hidden one never loads its video */}
+              {cs.hero.phoneClip && (
+                <div data-zoom-list className="mx-auto sm:hidden" style={{ maxWidth: PHONE_WIDTH }}>
+                  <Clip media={[cs.hero.phoneClip]} locale={locale} />
+                </div>
+              )}
+              <div data-zoom-list className={cs.hero.phoneClip ? "hidden sm:block" : undefined}>
+                <Clip media={[cs.hero.clip]} locale={locale} sizes="(min-width: 1152px) 1104px, 100vw" priority={!cs.hero.phoneClip} />
+              </div>
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
+                {cs.clipsNote && <p className="text-sm text-muted">{cs.clipsNote}</p>}
+                <MotionToggle locale={locale} />
+              </div>
+            </div>
+          ) : (
           <div data-zoom-list className={`relative mt-14 md:mt-16 ${cs.hero.desktop ? "pb-10 pr-6 sm:pr-16" : ""}`}>
             {cs.hero.desktop && (
               <BrowserFrame shot={cs.hero.desktop} url={host} priority sizes="(min-width: 1152px) 1024px, 100vw" />
@@ -188,6 +228,7 @@ export default function CaseStudyView({
               </div>
             )}
           </div>
+          )}
 
           {/* In brief: three ruled columns, newspaper style */}
           <dl className="mt-16 grid gap-8 md:grid-cols-3 md:gap-10">
@@ -245,6 +286,46 @@ export default function CaseStudyView({
                   </p>
                 ))}
               </div>
+            </Block>
+          )}
+
+          {cs.flows && (
+            <Block {...blk("flows")} pull={pullFor("flows")} takeaway={cs.flows.takeaway}>
+              {/* One list, so the full-size viewer steps through every recording in order */}
+              <ol data-zoom-list className="space-y-16 md:space-y-24">
+                {cs.flows.items.map((f, i) => {
+                  const pair = f.media.length > 1;
+                  return (
+                    <li
+                      key={f.title}
+                      className={
+                        pair
+                          ? "grid gap-8"
+                          : `grid items-center gap-8 md:gap-12 ${i % 2 ? "md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]" : "md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]"}`
+                      }
+                    >
+                      <div className={pair ? "rounded-[2rem] bg-surface px-3 py-8 sm:px-10 sm:py-12" : i % 2 ? "md:order-2" : ""}>
+                        <div className="mx-auto" style={{ maxWidth: pair ? `calc(${PHONE_WIDTH} * 2 + 2rem)` : PHONE_WIDTH }}>
+                          <Clip media={f.media} locale={locale} />
+                        </div>
+                      </div>
+                      <div>
+                        <h3 className="font-serif text-[1.75rem] font-medium leading-tight tracking-[-0.01em]">{f.title}</h3>
+                        <dl className={`mt-5 grid gap-5 ${pair ? "md:grid-cols-2 md:gap-10" : "max-w-[48ch]"}`}>
+                          <div>
+                            <dt className="eyebrow text-accent">{L.whatHappens}</dt>
+                            <dd className="mt-2 text-ink">{f.what}</dd>
+                          </div>
+                          <div>
+                            <dt className="eyebrow">{L.whyThisWay}</dt>
+                            <dd className="mt-2 text-muted">{f.why}</dd>
+                          </div>
+                        </dl>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
             </Block>
           )}
 
@@ -377,6 +458,11 @@ export default function CaseStudyView({
                             </div>
                           )}
                         </dl>
+                        {d.illustration && (
+                          <div className="rounded-[2rem] bg-surface px-4 py-8 md:col-span-2">
+                            <Illustrated item={d.illustration} locale={locale} />
+                          </div>
+                        )}
                       </article>
                   </li>
                 ))}
@@ -461,6 +547,7 @@ export default function CaseStudyView({
           {cs.web && (
             <Block {...blk("web")} pull={pullFor("web")} takeaway={cs.web.takeaway}>
               {cs.web.intro && <p className="mb-10 max-w-[68ch] text-lg text-muted">{cs.web.intro}</p>}
+              {cs.web.illustration && <Illustrated item={cs.web.illustration} locale={locale} className="mb-10" />}
               <div data-zoom-list className="grid gap-8 md:grid-cols-2">
                 {cs.web.shots.map((s, i) => (
                   <figure key={s.src} className={`min-w-0 ${i === 0 ? "md:col-span-2" : ""}`}>
@@ -491,7 +578,7 @@ export default function CaseStudyView({
                 <div className="flex flex-col gap-4">
                   <div className="h-full rounded-2xl border border-line bg-surface p-6">
                     <h3 className="eyebrow">{L.type}</h3>
-                    <p className="mt-4 font-sans text-5xl font-bold tracking-tight" aria-hidden="true">
+                    <p className={`mt-4 text-5xl ${cs.designSystem.type.specimen ? `${fredoka.className} font-semibold` : "font-sans font-bold tracking-tight"}`} aria-hidden="true">
                       Aa
                     </p>
                     <p className="mt-2 font-semibold text-ink">{cs.designSystem.type.family}</p>
@@ -501,7 +588,8 @@ export default function CaseStudyView({
               </div>
 
               {cs.designSystem.tokens && (
-                <div className="mt-4 overflow-x-auto rounded-2xl border border-line bg-surface">
+                // Focusable and named, so keyboard users can scroll it on a narrow screen
+                <div role="region" aria-label={L.semanticTokens} tabIndex={0} className="mt-4 overflow-x-auto rounded-2xl border border-line bg-surface">
                   <table className="w-full min-w-[320px] text-left text-sm">
                     <caption className="eyebrow px-6 pb-2 pt-6 text-left">{L.semanticTokens}</caption>
                     <thead>
@@ -542,10 +630,17 @@ export default function CaseStudyView({
               </div>
 
               {cs.designSystem.motion && (
-                <p className="mt-4 rounded-2xl border border-line bg-surface p-6 text-muted">
-                  <span className="eyebrow mr-3 text-accent">{L.motion}</span>
-                  {cs.designSystem.motion}
-                </p>
+                <div className="mt-4 grid items-center gap-8 rounded-2xl border border-line bg-surface p-6 md:flex">
+                  <p className="min-w-0 flex-1 text-muted">
+                    <span className="eyebrow mr-3 text-accent">{L.motion}</span>
+                    {cs.designSystem.motion}
+                  </p>
+                  {cs.designSystem.motionIllustration && (
+                    <div className="md:w-72 md:shrink-0">
+                      <Illustrated item={cs.designSystem.motionIllustration} locale={locale} />
+                    </div>
+                  )}
+                </div>
               )}
             </Block>
           )}
@@ -740,25 +835,7 @@ export default function CaseStudyView({
         </div>
       </div>
 
-      <nav aria-label={L.next} className="container-page py-16 md:py-24">
-        <Link
-          href={localeHref(locale, `/work/${next.slug}`)}
-          className="group flex flex-col gap-4 border-t-2 border-ink pt-8 md:flex-row md:items-end md:justify-between"
-        >
-          <span>
-            <span className="block font-mono text-xs uppercase tracking-[0.14em] text-muted">{L.next}</span>
-            <span className="mt-4 block font-serif text-4xl font-medium tracking-[-0.02em] transition-colors group-hover:text-accent md:text-6xl">
-              {next.title}
-            </span>
-          </span>
-          <span
-            aria-hidden="true"
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-control transition-[background-color,border-color,color,transform] duration-300 ease-out group-hover:border-accent group-hover:bg-accent group-hover:text-onaccent motion-safe:group-hover:translate-x-1"
-          >
-            <Arrow size={20} />
-          </span>
-        </Link>
-      </nav>
+      <NextCaseStudy next={next} locale={locale} />
     </main>
   );
 }
