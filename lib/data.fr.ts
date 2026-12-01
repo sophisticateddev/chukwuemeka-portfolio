@@ -191,7 +191,7 @@ export const experienceFr: Record<number, ExperienceText> = {
     location: "À distance",
     period: "nov. 2022 — mars 2024",
     description:
-      "Conception et lancement de produits financiers mobiles sur iOS et Android. Direction de la refonte complète des parcours d’épargne et de paiement différé, avec une hausse de 40 % de l’engagement. Maintien et extension d’un design system évolutif sur plusieurs gammes de produits, et présentation de la stratégie de design à la direction.",
+      "Conception et lancement de produits financiers mobiles sur iOS et Android. Direction de la refonte complète des parcours d’épargne et de paiement différé, avec une hausse de 40 % de l’engagement. Création de A à Z du design system de Carbon, puis maintien et extension sur plusieurs gammes de produits, et présentation de la stratégie de design à la direction.",
   },
   4: {
     role: "Chercheur UX senior",

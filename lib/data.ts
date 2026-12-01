@@ -503,7 +503,7 @@ export const experience = [
     location: "Remote",
     period: "Nov 2022 — Mar 2024",
     description:
-      "Designed and launched mobile financial products across iOS and Android. Led end-to-end redesign of savings and BNPL journeys, increasing engagement by 40%. Maintained and extended a scalable design system across multiple product lines, and presented design strategy to senior leadership.",
+      "Designed and launched mobile financial products across iOS and Android. Led end-to-end redesign of savings and BNPL journeys, increasing engagement by 40%. Designed the Carbon design system from scratch, then maintained and extended it across multiple product lines, and presented design strategy to senior leadership.",
   },
   {
     id: 4,
