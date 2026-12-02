@@ -8,3 +8,7 @@ export const STAGE_PLAYING = "!min-h-[43.5rem] max-[374px]:!min-h-[45rem]";
 /** Uploadable's "Will it fit?" panel, in the product's own colours (see .fit-demo in globals.css). Held at one height. */
 export const FIT_STAGE =
   "fit-demo flex w-full flex-col rounded-[2rem] border border-line bg-[var(--up-bg)] p-4 text-[color:var(--up-label)] sm:p-7 print:hidden";
+
+/** Sojourn Orders' "Swipe to approve" panel, in the app's own colours (see .so-demo in globals.css). Held at one height. */
+export const APPROVE_STAGE =
+  "so-demo relative flex w-full flex-col overflow-hidden rounded-[2rem] border border-line bg-[var(--so-bg)] p-4 text-[color:var(--so-text)] sm:p-6 print:hidden";

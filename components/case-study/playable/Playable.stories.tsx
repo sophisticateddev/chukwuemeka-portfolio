@@ -30,3 +30,7 @@ export const ReducedMotion: Story = { globals: { motion: "reduced" } };
 export const WillItFit: Story = {
   args: { game: "fit", note: "Real results from Uploadable on a made-up statement, measured in Chrome. Nothing is uploaded here." },
 };
+/** Sojourn Orders' version: a rebuild of its Approvals screen, with made-up orders and example limits */
+export const SwipeToApprove: Story = {
+  args: { game: "approve", note: "A small rebuild of the app’s Approvals screen, with made-up orders and example limits. Nothing is sent anywhere." },
+};

@@ -3,8 +3,9 @@
 import dynamic from "next/dynamic";
 import type { Locale } from "@/lib/i18n";
 import { copy } from "./copy";
+import { approveCopy } from "./approve-copy";
 import { fitCopy } from "./fit-copy";
-import { FIT_STAGE, STAGE } from "./stage";
+import { APPROVE_STAGE, FIT_STAGE, STAGE } from "./stage";
 
 // Loads on its own after the page, so it doesn't slow the first view. Until then (or without JavaScript),
 // the space is already held, with a link to the live game. One per language, so each holds its own words.
@@ -42,7 +43,27 @@ const loadFit = (locale: Locale) =>
   });
 const fits = { en: loadFit("en"), fr: loadFit("fr") };
 
-export default function Playable({ note, locale, game }: { note: string; locale: Locale; game?: "fit" }) {
+const loadApprove = (locale: Locale) =>
+  dynamic(() => import("./Approve"), {
+    ssr: false,
+    loading: () => (
+      <div className={`${APPROVE_STAGE} min-h-[30rem]`}>
+        <h2 className="font-serif text-[1.75rem] font-medium leading-tight sm:text-[2rem]">{approveCopy[locale].title}</h2>
+      </div>
+    ),
+  });
+const approvals = { en: loadApprove("en"), fr: loadApprove("fr") };
+
+export default function Playable({ note, locale, game }: { note: string; locale: Locale; game?: "fit" | "approve" }) {
+  if (game === "approve") {
+    const Approve = approvals[locale];
+    return (
+      <section aria-label={approveCopy[locale].region} data-reader-skip>
+        <Approve locale={locale} />
+        <p className="mt-4 text-sm text-muted">{note}</p>
+      </section>
+    );
+  }
   if (game === "fit") {
     const Fit = fits[locale];
     return (

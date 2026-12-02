@@ -57,9 +57,9 @@ export const projectsFr: Record<string, ProjectText> = {
     client: "Projet client pour Sojourn Limited",
     category: "Construction · Conçu et construit avec l’IA",
     description:
-      "Une application de bons de commande pour une entreprise de construction britannique, utilisée par tout son personnel. Créer une commande en quatre questions, approuver d’un toucher ou d’un glissement, et continuer sans réseau. Conçue et construite avec Claude Code.",
+      "Une application de bons de commande pour une entreprise de construction britannique, utilisée par tout son personnel depuis le 16 novembre 2026. Demander du chantier en quelques touchers, approuver d’un toucher ou d’un glissement, et continuer sans réseau. Conçue et construite avec Claude Code.",
     tags: ["Projet client", "Mobile", "Construit avec l’IA"],
-    highlight: { value: "11 employés", label: "l’utilisent, du chantier aux approbateurs" },
+    highlight: { value: "11 personnes", label: "l’utilisent, du chantier aux approbateurs (23 nov. 2026)" },
     caseStudy: sojournOrdersFr,
   },
   uploadable: {

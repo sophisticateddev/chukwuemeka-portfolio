@@ -49,8 +49,8 @@ export type QuickLook = {
   lede?: string;
   /** Your part, in one line */
   role: string;
-  /** Something to try on the page, with a note saying what it is: a round of Character Guess, or "fit" for Uploadable's destinations */
-  playable?: { note: string; game?: "fit" };
+  /** Something to try on the page, with a note saying what it is: a round of Character Guess, "fit" for Uploadable's destinations, or "approve" for Sojourn Orders' approvals */
+  playable?: { note: string; game?: "fit" | "approve" };
   /** Groups of clips. Each group is laid out differently, so the page doesn't read as a grid of identical boxes. */
   groups?: { title: string; layout: "ways" | "return" | "system"; scenes: Scene[] }[];
   /** Said once above the first clip, e.g. "Recorded with demo players." */

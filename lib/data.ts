@@ -109,10 +109,10 @@ export const workProjects: Project[] = [
     category: "Construction · Designed & built with AI",
     year: "2026",
     description:
-      "A purchase-order app for a UK building firm, used by all of its staff. Raise an order in four questions, approve with a tap or a swipe, and keep working with no signal. Designed and built with Claude Code.",
+      "A purchase-order app for a UK building firm, used by all of its staff since 16 November 2026. Ask from site in a few taps, approve with a tap or a swipe, and keep working with no signal. Designed and built with Claude Code.",
     tags: ["Client work", "Mobile", "Built with AI"],
     color: "#021828",
-    highlight: { value: "11 staff", label: "using it, from site staff to approvers" },
+    highlight: { value: "11 people", label: "using it, from site staff to approvers (23 Nov 2026)" },
     cover: "/images/work/sojourn-orders/cover.jpg",
     caseStudy: sojournOrders,
   },

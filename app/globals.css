@@ -153,6 +153,71 @@
   --up-link: #4da3ff;
 }
 
+/* Sojourn Orders' own colours (its src/styles/tokens.css, Nov 2026), for the "Swipe to approve" panel */
+.so-demo {
+  --so-bg: #f7f7f7;
+  --so-surface: #ffffff;
+  --so-surface-2: #f2f2f2;
+  --so-border: #e6e5e6;
+  --so-text: #212529;
+  --so-text-2: #636363;
+  --so-accent: #ffb923;
+  --so-accent-fg: #021828;
+  --so-link: #021828;
+  --so-pending: #7a4f00;
+  --so-approved: #166534;
+  --so-approved-bg: #dcfce7;
+  --so-rejected: #b91c1c;
+  --so-rejected-bg: #fee2e2;
+  --so-on-colour: #ffffff;
+  --so-shadow: 0 1px 2px rgb(33 37 41 / 0.06), 0 1px 3px rgb(33 37 41 / 0.08);
+  --so-toast: #021828;
+  --so-toast-fg: #ffffff;
+  --so-toast-action: #ffb923;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .so-demo {
+    --so-bg: #021828;
+    --so-surface: #0a2235;
+    --so-surface-2: #12304a;
+    --so-border: #1e3c56;
+    --so-text: #f7f7f7;
+    --so-text-2: #cdcbcd;
+    --so-link: #ffb923;
+    --so-pending: #ffb923;
+    --so-approved: #86efac;
+    --so-approved-bg: #0f3326;
+    --so-rejected: #fca5a5;
+    --so-rejected-bg: #3a1820;
+    --so-on-colour: #021828;
+    --so-shadow: none;
+    --so-toast: #f7f7f7;
+    --so-toast-fg: #021828;
+    --so-toast-action: #021828;
+  }
+}
+
+:root[data-theme="dark"] .so-demo {
+  --so-bg: #021828;
+  --so-surface: #0a2235;
+  --so-surface-2: #12304a;
+  --so-border: #1e3c56;
+  --so-text: #f7f7f7;
+  --so-text-2: #cdcbcd;
+  --so-link: #ffb923;
+  --so-pending: #ffb923;
+  --so-approved: #86efac;
+  --so-approved-bg: #0f3326;
+  --so-rejected: #fca5a5;
+  --so-rejected-bg: #3a1820;
+  --so-on-colour: #021828;
+  --so-shadow: none;
+  --so-toast: #f7f7f7;
+  --so-toast-fg: #021828;
+  --so-toast-action: #021828;
+}
+
 /* While someone plays a round, floating buttons would cover the answers on small screens */
 @media (max-width: 1023px) {
   :root[data-playing] [data-floating] {
