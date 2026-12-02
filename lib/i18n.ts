@@ -154,6 +154,8 @@ const en = {
       label: "Mentoring",
       title: "10,000+ designers in 10+ countries",
       body: "For years I mentored designers through the HNG Internship, and today I mentor on ADPList, helping junior designers, especially those from non-traditional backgrounds, break into the industry.",
+      stats: "57 sessions and 10 reviews on ADPList (Dec 2026)",
+      reviewsLink: "Read my reviews on ADPList",
     },
   },
   writing: {
@@ -428,6 +430,8 @@ const fr: Dictionary = {
       label: "Mentorat",
       title: "Plus de 10 000 designers dans plus de 10 pays",
       body: "Pendant des années, j’ai accompagné des designers dans le cadre du HNG Internship. Aujourd’hui, je suis mentor sur ADPList, où j’aide des designers juniors, en particulier ceux aux parcours atypiques, à entrer dans le métier.",
+      stats: "57 séances et 10 avis sur ADPList (déc. 2026)",
+      reviewsLink: "Lire mes avis sur ADPList",
     },
   },
   writing: {

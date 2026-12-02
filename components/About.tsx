@@ -2,7 +2,9 @@ import FadeUp from "./FadeUp";
 import SectionHeading from "./SectionHeading";
 import Tag from "./Tag";
 import Terminal from "./Terminal";
+import Arrow from "./Arrow";
 import { t, type Locale } from "@/lib/i18n";
+import { adplistUrl, mentoringReviews } from "@/lib/contact";
 
 export default function About({ locale }: { locale: Locale }) {
   const d = t(locale).about;
@@ -40,7 +42,35 @@ export default function About({ locale }: { locale: Locale }) {
             <div className="rounded-2xl border border-line bg-surface p-6">
               <p className="eyebrow text-accent">{mentoring.label}</p>
               <h3 className="mt-3 font-serif text-xl font-medium tracking-[-0.01em]">{mentoring.title}</h3>
-              <p className="mt-2 text-muted">{mentoring.body}</p>
+              <p className="mt-2 text-muted">{mentoring.body}</p>{" "}
+              <p className="mt-4 font-mono text-xs uppercase tracking-[0.08em] text-ink">{mentoring.stats}</p>{" "}
+              {/* Mentees' words, quoted as written on ADPList */}
+              <ul className="mt-5 space-y-5">
+                {mentoringReviews.map((r) => (
+                  <li key={r.name}>
+                    <figure className="border-l-2 border-accent pl-4">
+                      <blockquote lang="en" className="text-ink">“{r.quote}”</blockquote>{" "}
+                      <figcaption className="mt-2 text-sm text-muted">
+                        {r.name}, <span lang="en">{r.role}</span>, {r.date[locale]}
+                      </figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={adplistUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mt-5 inline-flex min-h-[44px] items-center gap-1.5 font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-ink"
+              >
+                {mentoring.reviewsLink}
+                <Arrow
+                  direction="up-right"
+                  size={14}
+                  className="transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+                />
+                <span className="sr-only">{t(locale).newTab}</span>
+              </a>
             </div>
           </FadeUp>
         </div>
