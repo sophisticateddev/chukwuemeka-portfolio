@@ -22,7 +22,8 @@ export const uploadableFr: CaseStudy = {
     headline: "Sous la limite. Sur votre appareil.",
     lede: "Vos fichiers ne le quittent que si vous choisissez de les envoyer, verrouillés, à votre conseiller.",
     role: "Mon propre produit. Je l’ai conçu de bout en bout et construit avec Claude Code.",
-    playable: { game: "fit", note: "Résultats réels d’Uploadable sur un relevé fictif, mesurés dans Chrome. Rien n’est téléversé ici. L’application est en anglais." },
+    keyDecision: 3,
+    playable: { game: "fit", note: "Résultats réels de compression d’Uploadable sur un relevé fictif, mesurés dans Chrome. Rien n’est téléversé ici. L’application est en anglais." },
     clipsNote: "Enregistré dans l’application, en anglais, avec des relevés fictifs d’une « Example Bank ».",
     groups: [
       {
@@ -324,6 +325,12 @@ export const uploadableFr: CaseStudy = {
   build: {
     takeaway: "Construit avec Claude Code, avec des tests qui tiennent l’IA à mon prototype et à la promesse de confidentialité.",
     intro: "J’ai travaillé par phases : planifier, construire, vérifier, réviser. Chaque phase devait passer ses vérifications avant la suivante.",
+    notes: {
+      stack: "Astro et React en TypeScript, avec pdf-lib et pdf.js dans un Web Worker, hébergé sur Cloudflare.",
+      built: "Tout : les pages d’accueil, l’application en trois étapes, le moteur PDF, le design system, et les tests qui la tiennent à sa promesse de confidentialité.",
+      hard:
+        "Les photos et les fichiers combinés échouaient sur certains iPhone. Safari lançait en silence une deuxième copie vide du moteur PDF, et c’est elle qui répondait en premier; Chrome ne l’a jamais montré. Je l’ai reproduit dans WebKit, j’ai fait démarrer le moteur une seule fois, et j’ai ajouté une vérification au build pour que ça ne revienne pas.",
+    },
     stats: [
       { value: "80", label: "commits le premier mois, jusqu’au 26 nov. 2026" },
       { value: "135", label: "décisions consignées, chacune avec sa raison" },

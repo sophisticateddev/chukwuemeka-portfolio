@@ -31,6 +31,7 @@ export const sojournOrders: CaseStudy = {
     headline: "No more surprises on the invoice.",
     lede: "Sojourn’s purchase-order app: staff ask from the site, approvers decide with a swipe.",
     role: "Client project. I designed it end to end and built it with Claude Code.",
+    keyDecision: 2,
     playable: {
       game: "approve",
       note: "A small rebuild of the app’s Approvals screen, with made-up orders and example limits. Nothing is sent anywhere.",
@@ -376,6 +377,12 @@ export const sojournOrders: CaseStudy = {
     takeaway: "I designed it and built it with Claude Code, with guardrails so the code stayed trustworthy.",
     intro:
       "This is the clearest example of how I work now: design decisions written down first, then built and tested with AI, then checked on real phones.",
+    notes: {
+      stack: "Next.js and React in TypeScript, styled with Tailwind, on Supabase (Postgres) and Cloudflare. An installable web app for phones and desktop.",
+      built: "The whole app: every screen, the approval rules in the database, phone alerts with email as a fallback, the owner’s reports, and a go-live setup that needs no terminal.",
+      hard:
+        "No signal on site. Drafts save on the phone as you type, and an order sent offline waits on the phone, then sends itself when the signal is back. Phones are shared on site, so a waiting order is only ever sent by the person who raised it, and each carries its own ID so a retry never makes a duplicate.",
+    },
     stats: [
       { value: "206", label: "commits to go-live, to 15 Nov 2026" },
       { value: "108", label: "decisions logged, each with its reason" },

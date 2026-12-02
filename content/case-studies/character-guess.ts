@@ -20,6 +20,7 @@ export const characterGuess: CaseStudy = {
   quickLook: {
     headline: "Family game night, made multiplayer.",
     role: "Co-founder and product designer. I designed it end to end and built the front end with Claude Code.",
+    keyDecision: 1,
     playable: { note: "A small rebuild of the real game, with real questions." },
     clipsNote: "Recorded from the game with demo players.",
     groups: [
@@ -102,7 +103,7 @@ export const characterGuess: CaseStudy = {
     did:
       "I designed the product end to end, then built the front end with Claude Code alongside a backend engineer and a PM, from prototype to a live web app.",
     result:
-      "A live, installable game with 6 topics, 50 levels in each and 100+ beta players, grown entirely by word of mouth.",
+      "A live, installable game with 6 topics, 50 levels in each and 100+ beta players, grown entirely by word of mouth. 30 of them have come back to play again (2 December 2026).",
   },
   metrics: [
     { value: "100+", label: "beta players, all word of mouth" },
@@ -378,6 +379,12 @@ export const characterGuess: CaseStudy = {
     takeaway: "AI writes the code fast. My job is deciding what’s right, and proving it.",
     intro:
       "Character Guess started as an AI-generated prototype in Lovable, then moved to Claude Code once we knew the game was worth building properly. I design in the browser, brief Claude in plain language, and treat everything it writes as a pull request from a fast, confident junior: useful, and wrong often enough that nothing ships unverified.",
+    notes: {
+      stack: "React, Vite and TypeScript, with Tailwind and Framer Motion, installable as a web app. Patrick built the backend on Hono and Postgres.",
+      built: "The front end: every screen from the card deck to multiplayer rooms and leagues, the design system with both themes, and the sounds, made in code.",
+      hard:
+        "Players could see 5 lives when they had 1, because a timestamp never updated after a wrong answer. I reproduced it against a local database, made the server the only source of lives, and told the AI never to work them out on the screen.",
+    },
     stats: [
       { value: "1,041", label: "commits in the live release (Nov 2026)" },
       { value: "686", label: "of them mine" },

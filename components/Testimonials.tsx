@@ -5,8 +5,8 @@ import { recommendationsUrl, type Testimonial } from "@/lib/data";
 import { getTestimonials } from "@/lib/content";
 import { t, type Locale } from "@/lib/i18n";
 
-/** The home page quotes three: one who managed me, one who reported to me, plus the featured one. The rest are on LinkedIn. */
-const SHOWN = ["Nabeel Ishaq", "Afiola Etomi", "Olumide Olusesi"];
+/** The home page quotes four, in this order: the featured one, a client, one who managed me and one who reported to me. The rest are on LinkedIn. */
+const SHOWN = ["Nabeel Ishaq", "Richard Faderin", "Afiola Etomi", "Olumide Olusesi"];
 
 const initials = (name: string) =>
   name
@@ -37,7 +37,8 @@ function Attribution({ t }: { t: Testimonial }) {
 
 export default function Testimonials({ locale, items }: { locale: Locale; /** Quotes to show as given, instead of the site's own (used by Storybook) */ items?: Testimonial[] }) {
   const d = t(locale).testimonials;
-  const [featured, ...rest] = items ?? getTestimonials(locale).filter((x) => SHOWN.includes(x.name));
+  const all = getTestimonials(locale);
+  const [featured, ...rest] = items ?? SHOWN.flatMap((name) => all.filter((x) => x.name === name));
 
   return (
     <section aria-labelledby="testimonials-title" id="testimonials" className="border-t border-line py-16 md:py-24">

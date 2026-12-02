@@ -25,7 +25,8 @@ export const uploadable: CaseStudy = {
     headline: "Fits the limit. Stays on your device.",
     lede: "Your files leave it only if you choose to send them, locked, to your adviser.",
     role: "My own product. I designed it end to end and built it with Claude Code.",
-    playable: { game: "fit", note: "Real results from Uploadable on a made-up statement, measured in Chrome. Nothing is uploaded here." },
+    keyDecision: 3,
+    playable: { game: "fit", note: "Real compression results from Uploadable on a made-up statement, measured in Chrome. Nothing is uploaded here." },
     clipsNote: "Recorded from the app with made-up statements from an “Example Bank”.",
     groups: [
       {
@@ -327,6 +328,12 @@ export const uploadable: CaseStudy = {
   build: {
     takeaway: "Built with Claude Code, with tests that hold the AI to my prototype and the privacy promise.",
     intro: "I worked in phases: plan, build, verify, review. Each phase had to pass its checks before the next began.",
+    notes: {
+      stack: "Astro and React in TypeScript, with pdf-lib and pdf.js running in a Web Worker, hosted on Cloudflare.",
+      built: "All of it: the landing pages, the three-step app, the PDF engine, the design system, and the tests that hold it to the privacy promise.",
+      hard:
+        "Photos and combined files failed on some iPhones. Safari was quietly starting a second, empty copy of the PDF engine, and that copy answered first; Chrome never showed it. I reproduced it in WebKit, made the engine start only once, and added a build check so it can’t come back.",
+    },
     stats: [
       { value: "80", label: "commits in the first month, to 26 Nov 2026" },
       { value: "135", label: "decisions logged, each with its reason" },

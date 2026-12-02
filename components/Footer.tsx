@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { localeHref, t, type Locale } from "@/lib/i18n";
 import { componentLibraryUrl } from "@/lib/site";
+import { email, linkedinUrl } from "@/lib/contact";
 
 export default function Footer({ locale }: { locale: Locale }) {
   const dict = t(locale);
@@ -10,7 +11,7 @@ export default function Footer({ locale }: { locale: Locale }) {
       <div className="container-page flex flex-col gap-4 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <p>© {new Date().getFullYear()} Chukwuemeka Iheonye</p>
-          <ul className="flex gap-4" aria-label={dict.nav.label}>
+          <ul className="flex flex-wrap gap-x-4 gap-y-2" aria-label={dict.nav.label}>
             <li>
               <Link href={localeHref(locale, "/work")} className="link-grow hover:text-ink">
                 {dict.nav.work}
@@ -20,6 +21,17 @@ export default function Footer({ locale }: { locale: Locale }) {
               <Link href={localeHref(locale, "/writing")} className="link-grow hover:text-ink">
                 {dict.nav.writing}
               </Link>
+            </li>
+            <li>
+              <a href={`mailto:${email}`} className="link-grow hover:text-ink">
+                {d.email}
+              </a>
+            </li>
+            <li>
+              <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" className="link-grow hover:text-ink">
+                LinkedIn
+                <span className="sr-only">{dict.newTab}</span>
+              </a>
             </li>
             <li>
               <a href={componentLibraryUrl} target="_blank" rel="noopener noreferrer" className="link-grow hover:text-ink">

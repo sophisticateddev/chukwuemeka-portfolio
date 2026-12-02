@@ -3,6 +3,9 @@ import { NextResponse, type NextRequest } from "next/server";
 // Visitors in these countries get their version of the home page; everyone else gets the UK one.
 const byCountry: Record<string, "ca" | "us"> = { CA: "ca", US: "us" };
 const REGION_COOKIE = "region";
+// Read by the page (components/case-study/HireMe.tsx), so pre-rendered case studies can show the visitor's
+// availability line and CV. Not a choice like REGION_COOKIE: just where they seem to be, refreshed each visit.
+const GEO_COOKIE = "geo";
 // Set by the EN/FR switch (components/LanguageSwitch.tsx); must match LANG_COOKIE in lib/i18n.ts
 const LANG_COOKIE = "lang";
 
@@ -27,6 +30,25 @@ function fromThisSite(req: NextRequest) {
   }
 }
 
+/** The region a visitor is shown: one they picked with /ca or /us, otherwise their location. */
+function regionFor(req: NextRequest) {
+  const chosen = req.cookies.get(REGION_COOKIE)?.value;
+  if (chosen === "ca" || chosen === "us") return chosen;
+  return byCountry[req.headers.get("x-vercel-ip-country") ?? ""] ?? "intl";
+}
+
+/** Case studies and articles are static, so they learn the region from a cookie the page can read. */
+function withGeo(req: NextRequest, res: NextResponse) {
+  return withGeoValue(req, res, regionFor(req));
+}
+
+function withGeoValue(req: NextRequest, res: NextResponse, region: string) {
+  if (req.cookies.get(GEO_COOKIE)?.value !== region) {
+    res.cookies.set(GEO_COOKIE, region, { path: "/", sameSite: "lax" });
+  }
+  return res;
+}
+
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
   if (pathname.includes("opengraph-image")) return NextResponse.next();
@@ -47,6 +69,7 @@ export function middleware(req: NextRequest) {
   if (bare === "/ca" || bare === "/us") {
     const res = NextResponse.next();
     res.cookies.set(REGION_COOKIE, bare.slice(1), { path: "/", sameSite: "lax" });
+    res.cookies.set(GEO_COOKIE, bare.slice(1), { path: "/", sameSite: "lax" });
     return res;
   }
 
@@ -62,10 +85,12 @@ export function middleware(req: NextRequest) {
       url.pathname = `${prefix}/ca`;
       return NextResponse.redirect(url);
     }
-    if (region) return NextResponse.rewrite(new URL(`${prefix}/${region}`, req.url));
+    // Case studies opened next show the same version as this home page
+    if (!region) return withGeoValue(req, NextResponse.next(), "intl");
+    return withGeoValue(req, NextResponse.rewrite(new URL(`${prefix}/${region}`, req.url)), region);
   }
 
-  return NextResponse.next();
+  return withGeo(req, NextResponse.next());
 }
 
 export const config = {

@@ -2,15 +2,7 @@ import Arrow from "./Arrow";
 import FadeUp from "./FadeUp";
 import { regionCopy, type Region } from "@/lib/region";
 import { t, type Locale } from "@/lib/i18n";
-
-const email = "kingsleyiheonye@gmail.com";
-
-const socials = [
-  { label: "LinkedIn", href: "https://linkedin.com/in/chukwuemeka-iheonye/" },
-  { label: "Figma", href: "https://figma.com/@kingsleyiheonye" },
-  { label: "ADPList", href: "https://adplist.org/mentors/chukwuemeka-iheonye" },
-  { label: "X", href: "https://x.com/kingsleyiheonye" },
-];
+import { email, socials } from "@/lib/contact";
 
 export default function Contact({ region, locale }: { region: Region; locale: Locale }) {
   const { contactNote } = regionCopy(region, locale);
@@ -30,6 +22,7 @@ export default function Contact({ region, locale }: { region: Region; locale: Lo
             {d.body}
           </p>
           {contactNote && <p className="relative mt-3 max-w-xl text-lg">{contactNote}</p>}
+          <p className="relative mt-3 max-w-xl font-mono text-sm uppercase tracking-[0.08em]">{d.terms}</p>
 
           <div className="relative mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a

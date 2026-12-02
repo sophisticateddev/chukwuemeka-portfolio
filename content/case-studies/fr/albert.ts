@@ -14,7 +14,7 @@ export const albertFr: CaseStudy = {
     did:
       "J’ai mené la recherche avec albert, des équipes de production et des diffuseurs, puis conçu la nouvelle génération de la boîte à outils en deux versions : d’abord les parcours autour du calculateur, puis le calculateur, le plan d’action et la certification eux-mêmes, pour chaque rôle qui touche aux données.",
     result:
-      "Une boîte à outils pensée pour les personnes qui détiennent les données : une progression claire partout, l’import en masse, des actions confiées aux membres de l’équipe qui les réalisent, et un chemin plus léger vers la certification. Les productions qui commencent leur bilan en préproduction sont passées de 30 % à 55 %, les critères WCAG 2.2 AA respectés de 60 % à 85 %, et la satisfaction de 3,3 à 4,3 sur 5.",
+      "Une boîte à outils pensée pour les personnes qui détiennent les données : une progression claire, l’import en masse, des actions confiées aux membres de l’équipe qui font le travail, et un chemin plus léger vers la certification. Les productions qui commencent leur bilan en préproduction sont passées de 30 % à 55 %, les critères WCAG 2.2 AA respectés de 60 % à 85 %, et la satisfaction de 3,3 à 4,3 sur 5.",
   },
   metrics: [
     { value: "55 %", label: "des productions commencent désormais leur bilan en préproduction, contre 30 %" },
@@ -123,6 +123,7 @@ export const albertFr: CaseStudy = {
     items: [
       {
         title: "Réparer le parcours avant le moteur",
+        agreedWith: "le chef de produit",
         context: "Le calculateur d’empreinte était la partie la plus grosse et la plus risquée de la boîte à outils.",
         options: ["Tout reconstruire d’un coup", "Livrer d’abord les parcours qui l’entourent"],
         choice: "La V1 a laissé le calculateur intact et corrigé ce qui l’entoure : inscription, administration des sociétés, productions et plan d’action. La V2 a ensuite reconstruit le calculateur.",
@@ -131,36 +132,42 @@ export const albertFr: CaseStudy = {
       },
       {
         title: "Afficher l’état partout",
+        agreedWith: "le product owner et le chef de produit",
         context: "Personne ne pouvait savoir ce qui était fait, en retard ou bloqué avant qu’il soit trop tard.",
         choice: "L’état du bilan et du plan d’action côte à côte pour chaque production, et le nombre de réponses pour chaque thème.",
         why: "Si les gens voient ce qui reste à faire pendant la production, ils s’en occupent pendant la production.",
       },
       {
         title: "Confier les actions à ceux qui les réalisent",
+        agreedWith: "les équipes de production et le chef de produit",
         context: "La personne qui avait l’identifiant n’était pas celle qui faisait le travail.",
         choice: "Toute action suggérée peut être ajoutée au plan, confiée à une personne nommée, dotée d’une fréquence, puis suivie dans Actions carbone.",
         why: "La saisie passe au membre de l’équipe qui connaît le détail, pendant que c’est frais.",
       },
       {
         title: "Rejoindre les gens dans leurs tableurs",
+        agreedWith: "les équipes de production et le chef de produit",
         context: "Les reçus et les factures contenaient déjà les preuves, mais on ne pouvait pas les ajouter.",
         choice: "Un tableau façon tableur avec modification directe, plus l’import de fichiers CSV ou Excel jusqu’à 1 000 lignes, avec un modèle.",
         why: "La comptabilité et les coordinateurs apportent leurs données dans le format qu’ils utilisent déjà.",
       },
       {
         title: "Découper le calculateur en petits parcours",
+        agreedWith: "le chef de produit",
         context: "Un long calculateur d’un seul tenant était la principale raison pour laquelle les gens le repoussaient.",
         choice: "Choisir une catégorie, choisir comment la mesurer, remplir un court formulaire. Des références couvrent tout ce qui n’a pas de relevé de compteur.",
         why: "Chaque saisie prend quelques minutes, et peut donc se faire au fil de la production.",
       },
       {
         title: "Deux chemins vers la certification",
+        agreedWith: "le chef de produit et le product owner",
         context: "Le processus complet décourageait les petites productions avant même qu’elles commencent.",
         choice: "Un logo de participation (6 questions, 1 à 2 semaines) à côté de la certification complète (21 questions, 4 à 6 semaines), avec une comparaison claire et la possibilité de passer de l’un à l’autre.",
         why: "Cela abaisse la barrière pour commencer, tandis que le chemin complet reste exigeant.",
       },
       {
         title: "Repérer les erreurs là où elles se produisent",
+        agreedWith: "le chef de produit et les développeurs",
         context: "L’ancienne boîte à outils acceptait des dates dans le désordre, ce qui faussait tout le reste.",
         choice: "Une validation directe sur chaque champ, une frise des dates qui rend l’ordre évident, et des erreurs qui nomment l’étape à corriger.",
         why: "Il coûte moins cher de prévenir les mauvaises données que de les auditer.",
@@ -253,6 +260,16 @@ export const albertFr: CaseStudy = {
       "Des vues propres à chaque rôle pour les équipes de production, les évaluateurs, les partenaires territoriaux et les diffuseurs",
     ],
   },
+
+  // Verbatim from Richard Faderin's LinkedIn recommendation (15 Oct 2026); the quote stays in English
+  testimonials: [
+    {
+      quote:
+        "Emeka brought a thoughtful and collaborative approach, from researching inspiration across other products to helping us build a scalable design system and component library. He was also great at taking user and stakeholder feedback and translating it into meaningful design iterations throughout the UX process. He was a pleasure to work with, and I’d happily recommend Emeka to any product team looking for a thoughtful, adaptable and skilled product designer.",
+      name: "Richard Faderin",
+      context: "Chef de produit d’albert chez BAFTA (recommandation LinkedIn)",
+    },
+  ],
 
   reflection: {
     takeaway: "Ce que je me dirais le premier jour.",

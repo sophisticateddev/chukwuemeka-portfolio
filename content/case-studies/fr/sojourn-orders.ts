@@ -24,6 +24,7 @@ export const sojournOrdersFr: CaseStudy = {
     headline: "Fini les surprises sur la facture.",
     lede: "Des bons de commande demandés du chantier, approuvés d’un glissement.",
     role: "Projet client. Je l’ai conçue de bout en bout et construite avec Claude Code.",
+    keyDecision: 2,
     playable: {
       game: "approve",
       note: "Une petite reconstitution de l’écran Approbations de l’application, avec des commandes fictives et des limites données en exemple. Rien n’est envoyé. L’application est en anglais.",
@@ -369,6 +370,12 @@ export const sojournOrdersFr: CaseStudy = {
     takeaway: "Je l’ai conçue et construite avec Claude Code, avec des garde-fous pour garder un code fiable.",
     intro:
       "C’est l’exemple le plus clair de ma façon de travailler aujourd’hui : les décisions de design écrites d’abord, puis construites et testées avec l’IA, puis vérifiées sur de vrais téléphones.",
+    notes: {
+      stack: "Next.js et React en TypeScript, avec Tailwind, sur Supabase (Postgres) et Cloudflare. Une application web installable, pour téléphone et ordinateur.",
+      built: "Toute l’application : chaque écran, les règles d’approbation dans la base de données, les alertes sur le téléphone avec le courriel en renfort, les rapports du propriétaire, et une mise en service qui ne demande aucun terminal.",
+      hard:
+        "Pas de réseau sur le chantier. Les brouillons s’enregistrent sur le téléphone pendant la saisie, et une commande envoyée hors ligne attend sur le téléphone, puis part toute seule quand le réseau revient. Les téléphones sont partagés sur le chantier, alors une commande en attente n’est envoyée que par la personne qui l’a créée, et chacune porte son propre identifiant pour qu’un nouvel essai ne crée jamais de doublon.",
+    },
     stats: [
       { value: "206", label: "commits jusqu’à la mise en ligne, au 15 nov. 2026" },
       { value: "108", label: "décisions consignées, chacune avec sa raison" },

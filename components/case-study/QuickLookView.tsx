@@ -6,6 +6,7 @@ import { localeHref, t, type Locale } from "@/lib/i18n";
 import Metric from "@/components/Metric";
 import Clip, { PHONE_WIDTH } from "./Clip";
 import MotionToggle from "./MotionToggle";
+import HireMe from "./HireMe";
 import NextCaseStudy from "./NextCaseStudy";
 import OldSectionLinks from "./OldSectionLinks";
 import Playable from "./playable";
@@ -29,6 +30,7 @@ export default function QuickLookView({
   const full = localeHref(locale, `/work/${project.slug}/full`);
   // The note and the pause-all switch are said once, above the first group of clips
   const firstWays = quick.groups?.findIndex((x) => x.layout === "ways");
+  const key = quick.keyDecision ? cs.decisions?.items[quick.keyDecision - 1] : undefined;
 
   return (
     <main id="main" tabIndex={-1} className="outline-none">
@@ -62,7 +64,7 @@ export default function QuickLookView({
             </p>
             <h1 className="mt-4 font-serif text-[2.625rem] font-medium leading-[1.04] tracking-[-0.02em] md:text-6xl lg:mt-5 xl:text-[4.25rem]">
               {quick.headline}
-            </h1>
+            </h1>{" "}
             {quick.lede && <p className="mt-4 max-w-[40ch] text-base text-ink md:text-lg">{quick.lede}</p>}
           </div>
           {quick.playable && (
@@ -82,6 +84,42 @@ export default function QuickLookView({
           </div>
         </div>
       </header>
+
+      {/* What a hiring manager needs before the clips: the problem, the decision that mattered, the result */}
+      {key && (
+        <section aria-label={L.summary} className="border-t border-line">
+          <dl className="container-page grid md:grid-cols-3">
+            {[
+              { k: L.problem, v: cs.summary.problem },
+              { k: L.keyDecision, v: key.title, href: `${full}#decision-${quick.keyDecision}` },
+              { k: L.result, v: cs.summary.result },
+            ].map((row) => (
+              <div key={row.k} className="border-b border-line py-6 md:border-b-0 md:border-l md:px-8 md:py-10 md:first:border-l-0 md:first:pl-0 md:last:pr-0">
+                <dt className="font-mono text-xs uppercase tracking-[0.14em] text-accent">{row.k}</dt>{" "}
+                <dd className="mt-3 text-ink">
+                  {row.href ? (
+                    <>
+                      <span className="font-serif text-xl font-medium leading-snug tracking-[-0.01em] md:text-2xl">{row.v}</span>
+                      <Link
+                        href={row.href}
+                        data-track="case-study-view"
+                        data-track-view="full"
+                        data-track-where="key-decision"
+                        className="group mt-3 flex min-h-[44px] w-fit items-center gap-1.5 text-muted underline decoration-line underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
+                      >
+                        {L.readDecision}
+                        <Arrow size={14} className="transition-transform duration-300 ease-out motion-safe:group-hover:translate-x-0.5" />
+                      </Link>
+                    </>
+                  ) : (
+                    row.v
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
 
       {quick.groups?.map((group, g) => (
         <section data-zoom-list key={group.title} aria-labelledby={`quick-${g}`} className="border-t border-line py-16 md:py-24">
@@ -138,7 +176,7 @@ export default function QuickLookView({
             <dl className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
               {quick.proof.results.map((m) => (
                 <div key={m.label} className="flex flex-col-reverse justify-end gap-3 border-l border-line pl-5">
-                  <dt className="text-sm text-muted">{m.label}</dt>
+                  <dt className="text-sm text-muted">{m.label}</dt>{" "}
                   <dd className="whitespace-nowrap font-serif text-[1.75rem] font-medium leading-none tracking-[-0.02em] text-accent sm:text-4xl lg:text-5xl">
                     <Metric value={m.value} />
                   </dd>
@@ -148,7 +186,7 @@ export default function QuickLookView({
             <dl className="mt-14 grid border-t border-ink/40 md:grid-cols-3">
               {quick.proof.facts.map((f) => (
                 <div key={f.label} className="border-b border-line py-5 md:border-b-0 md:border-l md:px-6 md:py-6 md:first:border-l-0 md:first:pl-0 md:last:pr-0">
-                  <dt className="font-mono text-xs uppercase tracking-[0.14em] text-accent">{f.label}</dt>
+                  <dt className="font-mono text-xs uppercase tracking-[0.14em] text-accent">{f.label}</dt>{" "}
                   <dd className="mt-2 text-ink">{f.value}</dd>
                 </div>
               ))}
@@ -175,6 +213,7 @@ export default function QuickLookView({
         </Link>
       </div>
 
+      <HireMe locale={locale} />
       <NextCaseStudy next={next} locale={locale} />
     </main>
   );
@@ -196,9 +235,9 @@ function SceneFigure({ scene, locale, sizes }: { scene: Scene; locale: Locale; s
     <figure className="mx-auto" style={{ maxWidth }}>
       <Clip media={scene.media} locale={locale} sizes={sizes} />
       <figcaption className={`mt-4 ${scene.media.length > 1 ? "text-center" : ""}`}>
-        <h3 className="font-serif text-2xl font-medium tracking-tight">{scene.title}</h3>
+        <h3 className="font-serif text-2xl font-medium tracking-tight">{scene.title}</h3>{" "}
         <p className="mt-1 text-muted">{scene.caption}</p>
-      </figcaption>
+      </figcaption>{" "}
     </figure>
   );
 }

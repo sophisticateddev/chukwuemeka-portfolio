@@ -12,3 +12,9 @@ export const FIT_STAGE =
 /** Sojourn Orders' "Swipe to approve" panel, in the app's own colours (see .so-demo in globals.css). Held at one height. */
 export const APPROVE_STAGE =
   "so-demo relative flex w-full flex-col overflow-hidden rounded-[2rem] border border-line bg-[var(--so-bg)] p-4 text-[color:var(--so-text)] sm:p-6 print:hidden";
+
+/** The loaded "Will it fit?" panel's height by width and language (measured 2 Dec 2026), held while it loads so the page doesn't jump. */
+export const FIT_HOLD = {
+  en: "min-h-[43.5rem] max-[359px]:min-h-[46rem] min-[400px]:min-h-[42rem] sm:min-h-[41rem]",
+  fr: "min-h-[45.5rem] max-[359px]:min-h-[51.5rem] min-[400px]:min-h-[42.5rem] sm:min-h-[41rem]",
+} as const;

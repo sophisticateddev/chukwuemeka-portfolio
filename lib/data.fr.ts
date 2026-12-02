@@ -232,6 +232,7 @@ export const experienceFr: Record<number, ExperienceText> = {
 
 /** How LinkedIn describes each working relationship. The quotes themselves stay in English, word for word. */
 export const testimonialMetaFr: Record<string, { relationship: string; date: string }> = {
+  "Richard Faderin": { relationship: "Mon client chez BAFTA albert", date: "oct. 2026" },
   "Nabeel Ishaq": { relationship: "Mon manager chez Writesea", date: "oct. 2026" },
   "Afiola Etomi": { relationship: "Mon manager chez Carbon", date: "mars 2024" },
   "Olumide Olusesi": { relationship: "Membre de mon équipe", date: "mars 2024" },

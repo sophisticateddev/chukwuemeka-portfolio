@@ -34,6 +34,8 @@ export type Section<T> = {
 
 export type Decision = {
   title: string;
+  /** Who I agreed the decision with, e.g. "the PM and the developers" */
+  agreedWith?: string;
   context: string;
   options?: string[];
   choice: string;
@@ -49,6 +51,8 @@ export type QuickLook = {
   lede?: string;
   /** Your part, in one line */
   role: string;
+  /** Which decision in the full story to name above the clips (1 = the first), with the problem and result from `summary`. */
+  keyDecision?: number;
   /** Something to try on the page, with a note saying what it is: a round of Character Guess, "fit" for Uploadable's destinations, or "approve" for Sojourn Orders' approvals */
   playable?: { note: string; game?: "fit" | "approve" };
   /** Groups of clips. Each group is laid out differently, so the page doesn't read as a grid of identical boxes. */
@@ -107,6 +111,8 @@ export type CaseStudy = {
   }>;
   build?: Section<{
     intro?: string;
+    /** A quick snapshot for a hiring manager: the tools, what I built myself, and one hard problem solved */
+    notes?: { stack: string; built: string; hard: string };
     /** Headline numbers for the build, e.g. commits or tests */
     stats?: { value: string; label: string }[];
     steps: { title: string; body: string }[];

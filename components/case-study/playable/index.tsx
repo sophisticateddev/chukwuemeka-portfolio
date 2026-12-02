@@ -5,7 +5,7 @@ import type { Locale } from "@/lib/i18n";
 import { copy } from "./copy";
 import { approveCopy } from "./approve-copy";
 import { fitCopy } from "./fit-copy";
-import { APPROVE_STAGE, FIT_STAGE, STAGE } from "./stage";
+import { APPROVE_STAGE, FIT_HOLD, FIT_STAGE, STAGE } from "./stage";
 
 // Loads on its own after the page, so it doesn't slow the first view. Until then (or without JavaScript),
 // the space is already held, with a link to the live game. One per language, so each holds its own words.
@@ -31,7 +31,7 @@ const loadFit = (locale: Locale) =>
   dynamic(() => import("./Fit"), {
     ssr: false,
     loading: () => (
-      <div className={FIT_STAGE}>
+      <div className={`${FIT_STAGE} ${FIT_HOLD[locale]}`}>
         <h2 className="font-serif text-2xl font-medium">{fitCopy[locale].title}</h2>
         <noscript>
           <a href="https://uploadablepdf.com/app" className="mt-4 inline-block font-semibold underline">

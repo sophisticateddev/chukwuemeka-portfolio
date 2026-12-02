@@ -10,8 +10,8 @@ interface RevealWordsProps {
 }
 
 /**
- * Masked word-by-word reveal. Purely visual: callers render the full text
- * for assistive tech separately and mark this aria-hidden.
+ * Masked word-by-word reveal. The words are real text; callers give the heading an aria-label
+ * so screen readers say it as one phrase.
  */
 export default function RevealWords({ text, delay = 0, trigger = "view" }: RevealWordsProps) {
   // Only page-load headlines animate; headings further down are plain text

@@ -14,7 +14,7 @@ export const albert: CaseStudy = {
     did:
       "I ran research with albert, production teams and broadcasters, then designed the next generation of the toolkit in two releases: first the journeys around the calculator, then the calculator, action plan and certification themselves, for every role that touches the data.",
     result:
-      "A toolkit built around the people who hold the data: clear progress everywhere, bulk import, actions assigned to the crew who do them, and a lighter route to certification. Productions starting their footprint in pre-production rose from 30% to 55%, WCAG 2.2 AA criteria passed went from 60% to 85%, and satisfaction rose from 3.3 to 4.3 out of 5.",
+      "A toolkit built around the people who hold the data: clear progress, bulk import, actions assigned to the crew doing the work, and a lighter route to certification. Productions starting their footprint in pre-production rose from 30% to 55%, WCAG 2.2 AA criteria passed went from 60% to 85%, and satisfaction rose from 3.3 to 4.3 out of 5.",
   },
   metrics: [
     { value: "55%", label: "of productions now start their footprint in pre-production, up from 30%" },
@@ -123,6 +123,7 @@ export const albert: CaseStudy = {
     items: [
       {
         title: "Fix the journey before the engine",
+        agreedWith: "the PM",
         context: "The footprint calculator was the biggest and riskiest part of the toolkit.",
         options: ["Rebuild everything at once", "Ship the journeys around it first"],
         choice: "V1 left the calculator alone and fixed what surrounds it: sign-up, company admin, productions and the action plan. V2 then rebuilt the calculator.",
@@ -131,36 +132,42 @@ export const albert: CaseStudy = {
       },
       {
         title: "Show status everywhere",
+        agreedWith: "the product owner and the PM",
         context: "Nobody could tell what was done, late or blocked until it was too late.",
         choice: "Footprint and action plan status side by side for every production, and answered counts on every theme.",
         why: "If people can see what’s outstanding during production, they deal with it during production.",
       },
       {
         title: "Assign actions to the people who do them",
+        agreedWith: "the production teams and the PM",
         context: "The person with the login wasn’t the person doing the work.",
         choice: "Any suggested action can be added to the plan, assigned to a named person and given a frequency, then tracked in Carbon Actions.",
         why: "Recording moves to the crew member who knows the detail, while it’s fresh.",
       },
       {
         title: "Meet people in their spreadsheets",
+        agreedWith: "the production teams and the PM",
         context: "Receipts and invoices already held the evidence, but couldn’t be added.",
         choice: "A spreadsheet-style table with inline editing, plus import of CSV or Excel files with up to 1,000 rows and a template.",
         why: "Finance and coordinators can bring data in the format they already use.",
       },
       {
         title: "Break the calculator into small flows",
+        agreedWith: "the PM",
         context: "One long calculator was the main reason people put it off.",
         choice: "Pick a category, choose how you’ll measure it, fill a short form. Benchmarks cover anything without meter readings.",
         why: "Each entry takes minutes, so it can be done as the production happens.",
       },
       {
         title: "Two routes to certification",
+        agreedWith: "the PM and the product owner",
         context: "The full process put smaller productions off before they started.",
         choice: "A Participation Logo (6 questions, 1–2 weeks) alongside Full Certification (21 questions, 4–6 weeks), with a clear comparison and the option to upgrade.",
         why: "It lowers the barrier to starting, while the full route stays rigorous.",
       },
       {
         title: "Catch errors where they happen",
+        agreedWith: "the PM and the developers",
         context: "The old toolkit accepted dates out of order, which skewed everything after.",
         choice: "Inline validation on every field, a dates timeline that makes order obvious, and errors that name the step to fix.",
         why: "Bad data is cheaper to prevent than to audit.",
@@ -252,6 +259,16 @@ export const albert: CaseStudy = {
       "Role-specific views for production teams, assessors, territory partners and broadcasters",
     ],
   },
+
+  // Verbatim from Richard Faderin's LinkedIn recommendation (15 Oct 2026); the quote stays in English
+  testimonials: [
+    {
+      quote:
+        "Emeka brought a thoughtful and collaborative approach, from researching inspiration across other products to helping us build a scalable design system and component library. He was also great at taking user and stakeholder feedback and translating it into meaningful design iterations throughout the UX process. He was a pleasure to work with, and I’d happily recommend Emeka to any product team looking for a thoughtful, adaptable and skilled product designer.",
+      name: "Richard Faderin",
+      context: "Product Manager on albert at BAFTA (LinkedIn recommendation)",
+    },
+  ],
 
   reflection: {
     takeaway: "What I’d tell myself on day one.",

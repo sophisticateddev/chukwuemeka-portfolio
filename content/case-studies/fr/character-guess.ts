@@ -21,6 +21,7 @@ export const characterGuessFr: CaseStudy = {
   quickLook: {
     headline: "La soirée de jeux en famille, en multijoueur.",
     role: "Cofondateur et designer de produits. J’ai tout conçu de bout en bout et construit le front-end avec Claude Code.",
+    keyDecision: 1,
     playable: { note: "Une petite reconstitution du vrai jeu, avec de vraies questions traduites. En ligne, les questions du jeu sont en anglais." },
     clipsNote: "Enregistré dans le jeu, en anglais, avec des joueurs de démonstration.",
     groups: [
@@ -75,7 +76,7 @@ export const characterGuessFr: CaseStudy = {
     did:
       "J’ai conçu le produit de bout en bout, puis construit le front-end avec Claude Code, en équipe avec nos responsables du backend et du produit, du prototype jusqu’à une application Web en ligne.",
     result:
-      "Un jeu en ligne et installable, avec 6 thèmes, 50 niveaux chacun et plus de 100 joueurs bêta, qui s’est fait connaître uniquement par le bouche-à-oreille.",
+      "Un jeu en ligne et installable, avec 6 thèmes, 50 niveaux chacun et plus de 100 joueurs bêta, qui s’est fait connaître uniquement par le bouche-à-oreille. 30 d’entre eux sont revenus jouer (2 décembre 2026).",
   },
   metrics: [
     { value: "100+", label: "joueurs bêta, tous par bouche-à-oreille" },
@@ -351,6 +352,12 @@ export const characterGuessFr: CaseStudy = {
     takeaway: "L’IA écrit le code vite. Mon travail, c’est de décider ce qui est juste, et de le prouver.",
     intro:
       "Character Guess a commencé comme un prototype généré par l’IA dans Lovable, puis est passé à Claude Code une fois que nous savions que le jeu valait la peine d’être bien construit. Je conçois dans le navigateur, je donne mes consignes à Claude en langage courant, et je traite tout ce qu’il écrit comme une demande de fusion venant d’un junior rapide et sûr de lui : utile, et assez souvent dans l’erreur pour que rien ne parte en production sans vérification.",
+    notes: {
+      stack: "React, Vite et TypeScript, avec Tailwind et Framer Motion, installable comme application web. Patrick a construit le backend avec Hono et Postgres.",
+      built: "Le front-end : chaque écran, du paquet de cartes aux salles multijoueurs et aux ligues, le design system avec ses deux thèmes, et les sons, générés en code.",
+      hard:
+        "Les joueurs pouvaient voir 5 vies alors qu’il leur en restait 1, parce qu’un horodatage n’était jamais mis à jour après une mauvaise réponse. Je l’ai reproduit avec une base de données locale, j’ai fait du serveur la seule source des vies, et j’ai demandé à l’IA de ne jamais les calculer à l’écran.",
+    },
     stats: [
       { value: "1 041", label: "commits dans la version en ligne (nov. 2026)" },
       { value: "686", label: "de ma main" },

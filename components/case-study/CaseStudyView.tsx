@@ -9,6 +9,7 @@ import type { Project } from "@/lib/data";
 import Clip, { PHONE_WIDTH } from "./Clip";
 import { BrowserFrame, PhoneFrame } from "./Frames";
 import MotionToggle from "./MotionToggle";
+import HireMe from "./HireMe";
 import NextCaseStudy from "./NextCaseStudy";
 import Toc from "./Toc";
 import ViewSwitch from "./ViewSwitch";
@@ -38,11 +39,11 @@ const Check = () => (
 function PullFigure({ label, value, caption }: { label: string; value: string; caption: string }) {
   return (
     <figure className="hidden border-l border-line pl-6 lg:block">
-      <figcaption className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted">{label}</figcaption>
+      <figcaption className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted">{label}</figcaption>{" "}
       <p className="mt-3 font-serif text-5xl font-medium leading-none tracking-[-0.02em] text-accent">
         <Metric value={value} />
-      </p>
-      <p className="mt-3 text-sm text-muted">{caption}</p>
+      </p>{" "}
+      <p className="mt-3 text-sm text-muted">{caption}</p>{" "}
     </figure>
   );
 }
@@ -76,9 +77,9 @@ function Block({
             className="max-w-3xl font-serif text-[2rem] font-medium leading-[1.1] tracking-[-0.015em] md:text-[2.75rem]"
           >
             {takeaway}
-          </h2>
+          </h2>{" "}
         </div>
-        {pull}
+        {pull}{" "}
       </div>
       <div className="mt-12">{children}</div>
     </section>
@@ -91,7 +92,7 @@ function Illustrated({ item, locale, className = "" }: { item: Illustration; loc
   return (
     <figure data-zoom-list className={`mx-auto w-full ${className}`} style={{ maxWidth: phone ? PHONE_WIDTH : undefined }}>
       <Clip media={[item.clip]} locale={locale} sizes={phone ? undefined : "(min-width: 1024px) 900px, 100vw"} />
-      <figcaption className={`mt-4 text-sm text-muted ${phone ? "text-center" : ""}`}>{item.caption}</figcaption>
+      <figcaption className={`mt-4 text-sm text-muted ${phone ? "text-center" : ""}`}>{item.caption}</figcaption>{" "}
     </figure>
   );
 }
@@ -176,7 +177,7 @@ export default function CaseStudyView({
                 <span className="inline-block">{sentence.trim()}</span>{" "}
               </Fragment>
             ))}
-          </h1>
+          </h1>{" "}
           <p className="mt-6 max-w-3xl text-lg text-muted md:text-xl">
             <span className="sr-only">{L.myRole}: </span>
             {cs.roles.join(" · ")}
@@ -238,7 +239,7 @@ export default function CaseStudyView({
               { k: L.result, v: cs.summary.result },
             ].map((x) => (
               <div key={x.k} className="border-t-2 border-ink pt-5">
-                <dt className="font-mono text-xs uppercase tracking-[0.14em] text-muted">{x.k}</dt>
+                <dt className="font-mono text-xs uppercase tracking-[0.14em] text-muted">{x.k}</dt>{" "}
                 <dd className="mt-3 text-lg text-ink">{x.v}</dd>
               </div>
             ))}
@@ -248,7 +249,7 @@ export default function CaseStudyView({
           <dl className="mt-14 grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
             {cs.metrics.map((m) => (
               <div key={m.label} className="flex flex-col-reverse justify-end gap-3 border-l border-line pl-5">
-                <dt className="text-sm text-muted">{m.label}</dt>
+                <dt className="text-sm text-muted">{m.label}</dt>{" "}
                 <dd className="font-serif text-4xl font-medium leading-none tracking-[-0.02em] text-accent md:text-5xl">
                   <Metric value={m.value} />
                 </dd>
@@ -262,7 +263,7 @@ export default function CaseStudyView({
                 key={m.label}
                 className="border-b border-line py-5 sm:py-6 sm:max-lg:odd:pr-6 sm:max-lg:even:border-l sm:max-lg:even:pl-6 lg:border-b-0 lg:border-l lg:px-6 lg:first:border-l-0 lg:first:pl-0 lg:last:pr-0"
               >
-                <dt className="font-mono text-xs uppercase tracking-[0.14em] text-accent">{m.label}</dt>
+                <dt className="font-mono text-xs uppercase tracking-[0.14em] text-accent">{m.label}</dt>{" "}
                 <dd className="mt-2 text-[0.9375rem] leading-snug text-ink">{m.value}</dd>
               </div>
             ))}
@@ -310,14 +311,14 @@ export default function CaseStudyView({
                         </div>
                       </div>
                       <div>
-                        <h3 className="font-serif text-[1.75rem] font-medium leading-tight tracking-[-0.01em]">{f.title}</h3>
+                        <h3 className="font-serif text-[1.75rem] font-medium leading-tight tracking-[-0.01em]">{f.title}</h3>{" "}
                         <dl className={`mt-5 grid gap-5 ${pair ? "md:grid-cols-2 md:gap-10" : "max-w-[48ch]"}`}>
                           <div>
-                            <dt className="eyebrow text-accent">{L.whatHappens}</dt>
+                            <dt className="eyebrow text-accent">{L.whatHappens}</dt>{" "}
                             <dd className="mt-2 text-ink">{f.what}</dd>
                           </div>
                           <div>
-                            <dt className="eyebrow">{L.whyThisWay}</dt>
+                            <dt className="eyebrow">{L.whyThisWay}</dt>{" "}
                             <dd className="mt-2 text-muted">{f.why}</dd>
                           </div>
                         </dl>
@@ -339,7 +340,7 @@ export default function CaseStudyView({
                 </div>
                 {cs.context.constraints && (
                   <div className="h-fit border-l-2 border-accent pl-6">
-                    <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-muted">{L.constraints}</h3>
+                    <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-muted">{L.constraints}</h3>{" "}
                     <ul className="mt-4 space-y-3">
                       {cs.context.constraints.map((c) => (
                         <li key={c} className="flex gap-3 text-ink">
@@ -365,7 +366,7 @@ export default function CaseStudyView({
                     className={`pt-5 ${m.me ? "border-t-2 border-accent" : "border-t border-line"}`}
                   >
                     {m.me && <p className="mb-3 font-mono text-xs uppercase tracking-[0.14em] text-accent">{L.thatsMe}</p>}
-                    <h3 className="font-serif text-2xl font-medium tracking-tight">{m.name}</h3>
+                    <h3 className="font-serif text-2xl font-medium tracking-tight">{m.name}</h3>{" "}
                     <p className="mt-1 text-sm text-ink">{m.role}</p>
                     <p className="mt-4 text-muted">{m.owned}</p>
                   </li>
@@ -381,7 +382,7 @@ export default function CaseStudyView({
                 {cs.insights.items.map((it, i) => (
                   <li key={it.title} className="border-t border-line pt-5">
                     <span className="font-serif-italic text-3xl italic leading-none text-accent">{i + 1}</span>
-                    <h3 className="mt-4 font-serif text-xl font-medium tracking-tight">{it.title}</h3>
+                    <h3 className="mt-4 font-serif text-xl font-medium tracking-tight">{it.title}</h3>{" "}
                     <p className="mt-2 text-muted">{it.body}</p>
                   </li>
                 ))}
@@ -395,7 +396,7 @@ export default function CaseStudyView({
                 {cs.process.steps.map((s, i) => (
                   <li key={s.title} className="border-t border-line pt-5">
                     <span className="font-serif-italic text-3xl italic leading-none text-accent">{i + 1}</span>
-                    <h3 className="mt-4 font-serif text-xl font-medium tracking-tight">{s.title}</h3>
+                    <h3 className="mt-4 font-serif text-xl font-medium tracking-tight">{s.title}</h3>{" "}
                     <p className="mt-2 text-muted">{s.body}</p>
                   </li>
                 ))}
@@ -420,15 +421,20 @@ export default function CaseStudyView({
             <Block {...blk("decisions")} pull={pullFor("decisions")} takeaway={cs.decisions.takeaway}>
               <ol className="space-y-14">
                 {cs.decisions.items.map((d, i) => (
-                  <li key={d.title}>
+                  <li key={d.title} id={`decision-${i + 1}`}>
                       <article className="grid gap-8 border-t-2 border-ink pt-6 md:grid-cols-[1fr_1.2fr] md:gap-10">
                         <div>
                           <p className="font-mono text-xs uppercase tracking-[0.14em] text-accent">{L.decision} {String(i + 1).padStart(2, "0")}</p>
-                          <h3 className="mt-3 font-serif text-[1.75rem] font-medium leading-tight tracking-[-0.01em]">{d.title}</h3>
+                          <h3 className="mt-3 font-serif text-[1.75rem] font-medium leading-tight tracking-[-0.01em]">{d.title}</h3>{" "}
+                          {d.agreedWith && (
+                            <p className="mt-2 text-sm text-ink">
+                              {L.agreedWith} {d.agreedWith}
+                            </p>
+                          )}{" "}
                           <p className="mt-4 text-muted">{d.context}</p>
                           {d.options && (
                             <div className="mt-5">
-                              <h4 className="eyebrow">{L.options}</h4>
+                              <h4 className="eyebrow">{L.options}</h4>{" "}
                               <ul className="mt-3 space-y-2">
                                 {d.options.map((o) => (
                                   <li key={o} className="flex gap-3 text-sm text-muted">
@@ -444,16 +450,16 @@ export default function CaseStudyView({
                         </div>
                         <dl className="space-y-5 border-line md:border-l md:pl-8">
                           <div>
-                            <dt className="eyebrow text-accent">{L.chose}</dt>
+                            <dt className="eyebrow text-accent">{L.chose}</dt>{" "}
                             <dd className="mt-2 text-ink">{d.choice}</dd>
                           </div>
                           <div>
-                            <dt className="eyebrow">{L.why}</dt>
+                            <dt className="eyebrow">{L.why}</dt>{" "}
                             <dd className="mt-2 text-muted">{d.why}</dd>
                           </div>
                           {d.tradeoff && (
                             <div>
-                              <dt className="eyebrow">{L.tradeoff}</dt>
+                              <dt className="eyebrow">{L.tradeoff}</dt>{" "}
                               <dd className="mt-2 text-muted">{d.tradeoff}</dd>
                             </div>
                           )}
@@ -484,7 +490,7 @@ export default function CaseStudyView({
                   >
                     <span aria-hidden="true" className="absolute left-0 top-[1.5px] h-[13px] w-[13px] rounded-full border-2 border-canvas bg-accent" />
                     <p className="font-mono text-xs text-muted">{e.date}</p>
-                    <h3 className="mt-1 font-serif text-xl font-medium tracking-tight">{e.title}</h3>
+                    <h3 className="mt-1 font-serif text-xl font-medium tracking-tight">{e.title}</h3>{" "}
                     <p className="mt-1 max-w-[62ch] text-muted">{e.body}</p>
                   </li>
                 ))}
@@ -563,7 +569,7 @@ export default function CaseStudyView({
             <Block {...blk("design-system")} pull={pullFor("design-system")} takeaway={cs.designSystem.takeaway}>
               <div className="grid gap-4 lg:grid-cols-[1.3fr_1fr]">
                 <div className="rounded-2xl border border-line bg-surface p-6">
-                  <h3 className="eyebrow">{L.colour}</h3>
+                  <h3 className="eyebrow">{L.colour}</h3>{" "}
                   <ul className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3">
                     {cs.designSystem.colors.map((c) => (
                       <li key={c.name}>
@@ -577,7 +583,7 @@ export default function CaseStudyView({
                 </div>
                 <div className="flex flex-col gap-4">
                   <div className="h-full rounded-2xl border border-line bg-surface p-6">
-                    <h3 className="eyebrow">{L.type}</h3>
+                    <h3 className="eyebrow">{L.type}</h3>{" "}
                     <p className={`mt-4 text-5xl ${cs.designSystem.type.specimen ? `${fredoka.className} font-semibold` : "font-sans font-bold tracking-tight"}`} aria-hidden="true">
                       Aa
                     </p>
@@ -612,7 +618,7 @@ export default function CaseStudyView({
                 </div>
               )}
               <div className="mt-4 rounded-2xl border border-line bg-surface p-6">
-                <h3 className="eyebrow">{L.components}</h3>
+                <h3 className="eyebrow">{L.components}</h3>{" "}
                 <ul className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
                   {cs.designSystem.components.map((c) => (
                     <li key={c.name}>
@@ -649,7 +655,7 @@ export default function CaseStudyView({
             <Block {...blk("accessibility")} pull={pullFor("accessibility")} takeaway={cs.accessibility.takeaway}>
               <div className="grid gap-12 lg:grid-cols-2 lg:gap-14">
                 <div className="border-t-2 border-ink pt-5">
-                  <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-accent">{L.builtIn}</h3>
+                  <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-accent">{L.builtIn}</h3>{" "}
                   <ul className="mt-5 space-y-5">
                     {cs.accessibility.done.map((a) => (
                       <li key={a.title} className="flex gap-3">
@@ -664,7 +670,7 @@ export default function CaseStudyView({
                 </div>
                 {cs.accessibility.gaps && (
                   <div className="border-t-2 border-dashed border-control pt-5">
-                    <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-muted">{L.audit}</h3>
+                    <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-muted">{L.audit}</h3>{" "}
                     <ul className="mt-5 space-y-5">
                       {cs.accessibility.gaps.map((g) => (
                         <li key={g.title} className="flex gap-3">
@@ -687,11 +693,28 @@ export default function CaseStudyView({
           {cs.build && (
             <Block {...blk("build")} pull={pullFor("build")} takeaway={cs.build.takeaway}>
               {cs.build.intro && <p className="mb-8 max-w-3xl text-lg text-muted">{cs.build.intro}</p>}
+              {cs.build.notes && (
+                <div className="mb-12 rounded-2xl border border-line bg-surface p-6 md:p-8">
+                  <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-accent">{L.buildNotes.title}</h3>{" "}
+                  <dl className="mt-5 grid gap-6 md:grid-cols-3 md:gap-8">
+                    {[
+                      { k: L.buildNotes.stack, v: cs.build.notes.stack },
+                      { k: L.buildNotes.built, v: cs.build.notes.built },
+                      { k: L.buildNotes.hard, v: cs.build.notes.hard },
+                    ].map((row) => (
+                      <div key={row.k}>
+                        <dt className="font-serif text-xl font-medium tracking-tight text-ink">{row.k}</dt>{" "}
+                        <dd className="mt-2 text-muted">{row.v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              )}
               {cs.build.stats && (
                 <dl className="mb-12 grid grid-cols-2 gap-x-8 gap-y-8 md:grid-cols-4">
                   {cs.build.stats.map((s) => (
                     <div key={s.label} className="flex flex-col gap-2 border-l border-line pl-5">
-                      <dt className="text-sm text-muted">{s.label}</dt>
+                      <dt className="text-sm text-muted">{s.label}</dt>{" "}
                       <dd className="order-first font-serif text-3xl font-medium tracking-[-0.01em] text-ink">{s.value}</dd>
                     </div>
                   ))}
@@ -701,7 +724,7 @@ export default function CaseStudyView({
                 {cs.build.steps.map((s, i) => (
                   <li key={s.title} className="border-t border-line pt-5">
                     <span className="font-serif-italic text-3xl italic leading-none text-accent">{i + 1}</span>
-                    <h3 className="mt-4 font-serif text-xl font-medium tracking-tight">{s.title}</h3>
+                    <h3 className="mt-4 font-serif text-xl font-medium tracking-tight">{s.title}</h3>{" "}
                     <p className="mt-2 text-muted">{s.body}</p>
                   </li>
                 ))}
@@ -709,11 +732,11 @@ export default function CaseStudyView({
 
               {cs.build.setup && (
                 <div className="mt-14">
-                  <h3 className="font-serif text-[1.75rem] font-medium tracking-[-0.01em]">{L.repoHonest}</h3>
+                  <h3 className="font-serif text-[1.75rem] font-medium tracking-[-0.01em]">{L.repoHonest}</h3>{" "}
                   <div className="mt-8 grid gap-10 lg:grid-cols-3">
                     {cs.build.setup.map((g) => (
                       <div key={g.title} className="border-t border-line pt-5">
-                        <h4 className="font-mono text-xs uppercase tracking-[0.14em] text-accent">{g.title}</h4>
+                        <h4 className="font-mono text-xs uppercase tracking-[0.14em] text-accent">{g.title}</h4>{" "}
                         <ul className="mt-4 space-y-3">
                           {g.items.map((item) => (
                             <li key={item} className="flex gap-3 text-muted">
@@ -730,24 +753,24 @@ export default function CaseStudyView({
 
               {cs.build.mistakes && (
                 <div className="mt-14">
-                  <h3 className="font-serif text-[1.75rem] font-medium tracking-[-0.01em]">{L.aiWrong}</h3>
+                  <h3 className="font-serif text-[1.75rem] font-medium tracking-[-0.01em]">{L.aiWrong}</h3>{" "}
                   <ol className="mt-8 grid gap-x-10 gap-y-10 md:grid-cols-2">
                     {cs.build.mistakes.map((m, i) => (
                       <li key={m.title} className="flex flex-col border-t border-line pt-5">
                         <p className="font-serif-italic text-2xl italic leading-none text-accent">{i + 1}</p>
-                        <h4 className="mt-3 font-serif text-xl font-medium tracking-tight">{m.title}</h4>
+                        <h4 className="mt-3 font-serif text-xl font-medium tracking-tight">{m.title}</h4>{" "}
                         <dl className="mt-4 space-y-3 text-sm">
                           <div>
-                            <dt className="eyebrow text-[0.7rem]">{L.wentWrong}</dt>
+                            <dt className="eyebrow text-[0.7rem]">{L.wentWrong}</dt>{" "}
                             <dd className="mt-1 text-muted">{m.wrong}</dd>
                           </div>
                           <div>
-                            <dt className="eyebrow text-[0.7rem] text-accent">{L.caught}</dt>
+                            <dt className="eyebrow text-[0.7rem] text-accent">{L.caught}</dt>{" "}
                             <dd className="mt-1 text-ink">{m.caught}</dd>
                           </div>
                           {m.guardrail && (
                             <div>
-                              <dt className="eyebrow text-[0.7rem]">{L.again}</dt>
+                              <dt className="eyebrow text-[0.7rem]">{L.again}</dt>{" "}
                               <dd className="mt-1 text-muted">{m.guardrail}</dd>
                             </div>
                           )}
@@ -760,7 +783,7 @@ export default function CaseStudyView({
 
               {cs.build.snippet && (
                 <figure className="mt-14">
-                  <h3 className="font-serif text-[1.75rem] font-medium tracking-[-0.01em]">{L.guardrail}</h3>
+                  <h3 className="font-serif text-[1.75rem] font-medium tracking-[-0.01em]">{L.guardrail}</h3>{" "}
                   <div className="mt-6 overflow-hidden rounded-2xl border border-line bg-surface">
                     <p className="border-b border-line px-5 py-3 font-mono text-xs text-muted">{cs.build.snippet.file}</p>
                     <pre
@@ -777,7 +800,7 @@ export default function CaseStudyView({
                       </code>
                     </pre>
                   </div>
-                  <figcaption className="mt-4 max-w-3xl text-muted">{cs.build.snippet.caption}</figcaption>
+                  <figcaption className="mt-4 max-w-3xl text-muted">{cs.build.snippet.caption}</figcaption>{" "}
                 </figure>
               )}
             </Block>
@@ -802,7 +825,7 @@ export default function CaseStudyView({
                         <figcaption className="mt-4 text-sm text-muted">
                           {t.name}
                           {t.context && `, ${t.context}`}
-                        </figcaption>
+                        </figcaption>{" "}
                       </figure>
                     </li>
                   ))}
@@ -825,7 +848,7 @@ export default function CaseStudyView({
                 {cs.reflection.next && (
                   <div className="h-fit border-t-2 border-accent bg-surface p-6 md:p-8">
                     <p className="font-mono text-xs uppercase tracking-[0.14em] text-accent">{L.comingNext}</p>
-                    <h3 className="mt-3 font-serif text-2xl font-medium tracking-tight">{cs.reflection.next.title}</h3>
+                    <h3 className="mt-3 font-serif text-2xl font-medium tracking-tight">{cs.reflection.next.title}</h3>{" "}
                     <p className="mt-3 text-muted">{cs.reflection.next.body}</p>
                   </div>
                 )}
@@ -835,6 +858,7 @@ export default function CaseStudyView({
         </div>
       </div>
 
+      <HireMe locale={locale} />
       <NextCaseStudy next={next} locale={locale} />
     </main>
   );

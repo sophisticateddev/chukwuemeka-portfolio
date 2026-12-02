@@ -4,6 +4,7 @@ import Arrow from "./Arrow";
 import RevealWords from "./RevealWords";
 import { regionCopy, type Region } from "@/lib/region";
 import { localeHref, t, type Locale } from "@/lib/i18n";
+import { email } from "@/lib/contact";
 
 // Official marks, shown as uniform white silhouettes so four brands read as one quiet row.
 // Heights are tuned by eye so each logo carries similar visual weight.
@@ -64,6 +65,7 @@ export default function Hero({
 
             <h1
               id="hero-title"
+              aria-label={`${d.line1} ${d.line2}`}
               // French runs longer, so it steps down a size to keep the headline to three lines
               className={`font-serif text-[2.75rem] font-medium leading-[1.02] tracking-[-0.02em] sm:text-6xl ${
                 locale === "fr"
@@ -71,13 +73,12 @@ export default function Hero({
                   : "md:text-7xl lg:text-[3.75rem] xl:text-[4.125rem]"
               }`}
             >
-              <span className="sr-only">
-                {d.line1} {d.line2}
-              </span>
-              <span aria-hidden="true" className="block">
+              {/* The words appear once in the page, so crawlers and link previews read the headline once.
+                  The label keeps it one phrase for screen readers, which would otherwise read word by word. */}
+              <span className="block">
                 <RevealWords text={d.line1} trigger="mount" delay={0.05} />
-              </span>
-              <span aria-hidden="true" className="block text-accent">
+              </span>{" "}
+              <span className="block text-accent">
                 <RevealWords text={d.line2} trigger="mount" delay={0.2} />
               </span>
             </h1>
@@ -121,6 +122,15 @@ export default function Hero({
                 {cv.label} <span className="sr-only">(PDF)</span>
               </a>
             </div>
+            <p className="mt-4">
+              <a
+                href={`mailto:${email}`}
+                className="group inline-flex min-h-[44px] items-center gap-1.5 text-muted underline decoration-line underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
+              >
+                {d.emailMe}
+                <Arrow size={14} className="transition-transform duration-300 ease-out motion-safe:group-hover:translate-x-0.5" />
+              </a>
+            </p>
 
             <div className="mt-10">
               <p className="eyebrow">{d.shippedAt}</p>

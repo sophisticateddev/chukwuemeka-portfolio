@@ -568,6 +568,14 @@ export const recommendationsUrl = "https://www.linkedin.com/in/chukwuemeka-iheon
 export const testimonials: Testimonial[] = [
   {
     quote:
+      "I had the pleasure of working with Emeka at BAFTA Albert, where he supported the design of a new carbon calculator and toolkit for the media industry.\n\nEmeka brought a thoughtful and collaborative approach, from researching inspiration across other products to helping us build a scalable design system and component library. He was also great at taking user and stakeholder feedback and translating it into meaningful design iterations throughout the UX process.\n\nHe was a pleasure to work with, and I’d happily recommend Emeka to any product team looking for a thoughtful, adaptable and skilled product designer.",
+    name: "Richard Faderin",
+    title: "Product at BAFTA",
+    relationship: "My client at BAFTA albert",
+    date: "Oct 2026",
+  },
+  {
+    quote:
       "I worked with Chukwuemeka as our product designer at Writesea for two years. He designed our template builder with product and engineering, which shortened our time to market and cut support workload by about half a person's time, and he designed the admin tools our university and reseller customers rely on. He's thoughtful, always willing to make changes and listen to feedback on his work, tests his work with real users, and can build what he designs. I'd work with him again.",
     name: "Nabeel Ishaq",
     title: "Digital Innovation & Transformation",
