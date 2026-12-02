@@ -104,7 +104,8 @@ function Picker({ t, ref_, onPick }: { t: Words; ref_: React.RefObject<HTMLDivEl
         {topics.map((topic, i) => (
           <li key={topic} className={`relative -mx-1 w-1/3 max-w-[6.75rem] hover:z-10 focus-within:z-10 sm:-mx-1.5 sm:max-w-[9.25rem] ${fan[i]}`}>
             <motion.div
-              initial={reduce ? { opacity: 0 } : { opacity: 0, y: 40 }}
+              // With reduced motion the cards are simply there: a fade would leave them part-transparent at first
+              initial={reduce ? false : { opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: EASE_OUT, delay: i * 0.07 }}
             >

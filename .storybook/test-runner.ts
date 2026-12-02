@@ -16,6 +16,13 @@ const config: TestRunnerConfig = {
       // Stories render a fragment, not a page, so page-level rules don't apply
       axeOptions: { rules: { region: { enabled: false }, "page-has-heading-one": { enabled: false } } },
     };
+    // Let entrance animations finish first: a fade still in progress reads as a contrast failure.
+    // Looping animations never finish, so they're left out.
+    await page.waitForFunction(() =>
+      document
+        .getAnimations()
+        .every((a) => a.playState !== "running" || a.effect?.getTiming().iterations === Infinity),
+    );
     for (const theme of ["light", "dark"]) {
       await page.evaluate((t) => {
         document.documentElement.dataset.theme = t;
