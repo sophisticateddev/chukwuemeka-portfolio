@@ -56,9 +56,18 @@ export default function Terminal() {
         <span className="h-2.5 w-2.5 rounded-full bg-line" />
       </div>
       <p className="text-muted">~/portfolio</p>
+      {/* The untyped rest is laid out but invisible, so the prompt has its final height and wrapping from the start */}
       <p>
         <span className="text-accent">›</span> {prompt.slice(0, typed)}
-        {typed < prompt.length && <Caret />}
+        {typed < prompt.length && (
+          <>
+            {/* Out of flow, so the caret never changes where the line wraps */}
+            <span className="relative">
+              <Caret className="absolute bottom-0 left-0" />
+            </span>
+            <span className="invisible">{prompt.slice(typed)}</span>
+          </>
+        )}
       </p>
       {/* Every line is laid out up front (invisible) so streaming never shifts the page */}
       {steps.map((s, i) => (
@@ -78,8 +87,10 @@ export default function Terminal() {
   );
 }
 
-function Caret() {
+function Caret({ className = "translate-y-[0.2em]" }: { className?: string }) {
   return (
-    <span className="ml-0.5 inline-block h-[1.1em] w-[0.55em] translate-y-[0.2em] bg-accent motion-safe:animate-[blink_1s_steps(1)_infinite]" />
+    <span
+      className={`ml-0.5 inline-block h-[1.1em] w-[0.55em] bg-accent motion-safe:animate-[blink_1s_steps(1)_infinite] ${className}`}
+    />
   );
 }

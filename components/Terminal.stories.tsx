@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "**Why it's built this way.** A decorative terminal that types a prompt and streams steps when it scrolls into view. Every line is laid out up front but invisible, so streaming never shifts the page. It is hidden from assistive tech because the same message is written in the surrounding copy. It reads its text through `useLocale`, so it needs the page address that Storybook's language toolbar provides.",
+          "**Why it's built this way.** A decorative terminal that types a prompt and streams steps when it scrolls into view. Every line, including the whole prompt, is laid out up front but invisible, so typing and streaming never shift the page. It is hidden from assistive tech because the same message is written in the surrounding copy. It reads its text through `useLocale`, so it needs the page address that Storybook's language toolbar provides.",
       },
     },
   },
