@@ -93,10 +93,10 @@ export const workProjects: Project[] = [
     category: "Consumer tool · Designed & built with AI",
     year: "2026",
     description:
-      "A free tool that gets bank statements and documents under an application portal’s upload limit: combine, remove pages, fix and compress, all on your own device. Built from my own bank statement binder, with 2,200+ visitors in its first month.",
+      "A free tool that gets bank statements and documents under an application portal’s upload limit: combine, remove pages, fix and compress, all on your own device. Built from my own bank statement binder, with 2,200+ visitors between 24 Oct and 23 Nov 2026.",
     tags: ["Own product", "Privacy", "Built with AI"],
     color: "#E9F0FA",
-    highlight: { value: "2.2k+", label: "visitors in its first month" },
+    highlight: { value: "2.2k+", label: "visitors, 24 Oct to 23 Nov 2026" },
     cover: "/images/work/uploadable/cover.jpg",
     caseStudy: uploadable,
   },

@@ -66,9 +66,9 @@ export const projectsFr: Record<string, ProjectText> = {
     client: "Mon propre produit",
     category: "Outil grand public · Conçu et construit avec l’IA",
     description:
-      "Un outil gratuit qui fait passer relevés bancaires et documents sous la limite de téléversement d’un portail : combiner, retirer des pages, corriger et compresser, entièrement sur votre appareil. Construit à partir de mon propre classeur de relevés bancaires, avec plus de 2 200 visiteurs le premier mois.",
+      "Un outil gratuit qui fait passer relevés bancaires et documents sous la limite de téléversement d’un portail : combiner, retirer des pages, corriger et compresser, entièrement sur votre appareil. Construit à partir de mon propre classeur de relevés bancaires, avec plus de 2 200 visiteurs entre le 24 octobre et le 23 novembre 2026.",
     tags: ["Produit personnel", "Confidentialité", "Construit avec l’IA"],
-    highlight: { value: "2,2 k+", label: "visiteurs le premier mois" },
+    highlight: { value: "2,2 k+", label: "visiteurs, du 24 oct. au 23 nov. 2026" },
     caseStudy: uploadableFr,
   },
   "carbon-zero": {

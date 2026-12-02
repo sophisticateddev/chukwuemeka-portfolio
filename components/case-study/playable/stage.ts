@@ -4,3 +4,7 @@ export const STAGE =
 
 /** On phones and tablets, choosing a topic is shorter, so the cards show on the first screen. Playing needs the room. */
 export const STAGE_PLAYING = "!min-h-[43.5rem] max-[374px]:!min-h-[45rem]";
+
+/** Uploadable's "Will it fit?" panel, in the product's own colours (see .fit-demo in globals.css). Held at one height. */
+export const FIT_STAGE =
+  "fit-demo flex w-full flex-col rounded-[2rem] border border-line bg-[var(--up-bg)] p-4 text-[color:var(--up-label)] sm:p-7 print:hidden";

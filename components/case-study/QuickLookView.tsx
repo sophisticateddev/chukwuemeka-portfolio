@@ -27,6 +27,8 @@ export default function QuickLookView({
 }) {
   const L = t(locale).caseStudy;
   const full = localeHref(locale, `/work/${project.slug}/full`);
+  // The note and the pause-all switch are said once, above the first group of clips
+  const firstWays = quick.groups?.findIndex((x) => x.layout === "ways");
 
   return (
     <main id="main" tabIndex={-1} className="outline-none">
@@ -61,17 +63,18 @@ export default function QuickLookView({
             <h1 className="mt-4 font-serif text-[2.625rem] font-medium leading-[1.04] tracking-[-0.02em] md:text-6xl lg:mt-5 xl:text-[4.25rem]">
               {quick.headline}
             </h1>
+            {quick.lede && <p className="mt-4 max-w-[40ch] text-base text-ink md:text-lg">{quick.lede}</p>}
           </div>
           {quick.playable && (
             <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-              <Playable note={quick.playable.note} locale={locale} />
+              <Playable note={quick.playable.note} game={quick.playable.game} locale={locale} />
             </div>
           )}
           <div>
             <p className="max-w-[34ch] text-lg text-muted md:text-xl">{quick.role}</p>
             {cs.liveUrl && (
               <a href={cs.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary group mt-6 w-full sm:w-auto lg:mt-7">
-                {quick.playable ? L.playLive : (cs.liveLabel ?? L.viewLive)}
+                {quick.playable && !quick.playable.game ? L.playLive : (cs.liveLabel ?? L.viewLive)}
                 <Arrow direction="up-right" className="transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5" />
                 <span className="sr-only">{t(locale).newTab}</span>
               </a>
@@ -112,9 +115,9 @@ export default function QuickLookView({
                 <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
                   <div>
                     <GroupTitle id={`quick-${g}`} title={group.title} />
-                    {quick.clipsNote && <p className="mt-3 text-muted">{quick.clipsNote}</p>}
+                    {quick.clipsNote && g === firstWays && <p className="mt-3 text-muted">{quick.clipsNote}</p>}
                   </div>
-                  <MotionToggle locale={locale} />
+                  {g === firstWays && <MotionToggle locale={locale} />}
                 </div>
                 <ul className="mt-12 grid gap-x-8 gap-y-16 sm:grid-cols-2">
                   {group.scenes.map((scene) => (

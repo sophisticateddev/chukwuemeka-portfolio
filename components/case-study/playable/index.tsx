@@ -3,7 +3,8 @@
 import dynamic from "next/dynamic";
 import type { Locale } from "@/lib/i18n";
 import { copy } from "./copy";
-import { STAGE } from "./stage";
+import { fitCopy } from "./fit-copy";
+import { FIT_STAGE, STAGE } from "./stage";
 
 // Loads on its own after the page, so it doesn't slow the first view. Until then (or without JavaScript),
 // the space is already held, with a link to the live game. One per language, so each holds its own words.
@@ -25,7 +26,32 @@ const load = (locale: Locale) =>
   });
 const rounds = { en: load("en"), fr: load("fr") };
 
-export default function Playable({ note, locale }: { note: string; locale: Locale }) {
+const loadFit = (locale: Locale) =>
+  dynamic(() => import("./Fit"), {
+    ssr: false,
+    loading: () => (
+      <div className={FIT_STAGE}>
+        <h2 className="font-serif text-2xl font-medium">{fitCopy[locale].title}</h2>
+        <noscript>
+          <a href="https://uploadablepdf.com/app" className="mt-4 inline-block font-semibold underline">
+            {fitCopy[locale].open}
+          </a>
+        </noscript>
+      </div>
+    ),
+  });
+const fits = { en: loadFit("en"), fr: loadFit("fr") };
+
+export default function Playable({ note, locale, game }: { note: string; locale: Locale; game?: "fit" }) {
+  if (game === "fit") {
+    const Fit = fits[locale];
+    return (
+      <section aria-label={fitCopy[locale].region} data-reader-skip>
+        <Fit locale={locale} />
+        <p className="mt-4 text-sm text-muted">{note}</p>
+      </section>
+    );
+  }
   const Round = rounds[locale];
   return (
     <section aria-label={copy[locale].region} data-reader-skip>

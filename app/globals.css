@@ -116,6 +116,43 @@
   }
 }
 
+/* Uploadable's "Will it fit?" panel wears the product's own colours (its tokens.css), in both themes.
+   Contrast on the card: label-2 7.4:1 / 7:1, good 5.4:1 / 8.6:1, link 5.6:1 / 6.5:1. */
+.fit-demo {
+  --up-bg: #eceef2;
+  --up-card: #ffffff;
+  --up-label: #16181d;
+  --up-label-2: #50555f;
+  --up-track: rgb(116 122 140 / 0.2);
+  --up-good: #1d7a33;
+  --up-bar: #34c759;
+  --up-link: #0066cc;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .fit-demo {
+    --up-bg: #0b0c0e;
+    --up-card: #1c1d21;
+    --up-label: #f2f3f5;
+    --up-label-2: #a2a7b1;
+    --up-track: rgb(116 122 140 / 0.32);
+    --up-good: #30d158;
+    --up-bar: #30d158;
+    --up-link: #4da3ff;
+  }
+}
+
+:root[data-theme="dark"] .fit-demo {
+  --up-bg: #0b0c0e;
+  --up-card: #1c1d21;
+  --up-label: #f2f3f5;
+  --up-label-2: #a2a7b1;
+  --up-track: rgb(116 122 140 / 0.32);
+  --up-good: #30d158;
+  --up-bar: #30d158;
+  --up-link: #4da3ff;
+}
+
 /* While someone plays a round, floating buttons would cover the answers on small screens */
 @media (max-width: 1023px) {
   :root[data-playing] [data-floating] {

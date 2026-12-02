@@ -26,3 +26,7 @@ export const French: Story = {
   globals: { locale: "fr" },
 };
 export const ReducedMotion: Story = { globals: { motion: "reduced" } };
+/** Uploadable's version: pick a destination and see a result measured with the real app */
+export const WillItFit: Story = {
+  args: { game: "fit", note: "Real results from Uploadable on a made-up statement, measured in Chrome. Nothing is uploaded here." },
+};

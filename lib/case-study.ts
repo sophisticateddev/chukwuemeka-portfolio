@@ -45,10 +45,12 @@ export type Decision = {
 /** The short version: something to play, then the work in motion. Projects with one also get a /full page. */
 export type QuickLook = {
   headline: string;
+  /** One line straight under the headline, for something the headline can't leave unsaid */
+  lede?: string;
   /** Your part, in one line */
   role: string;
-  /** A round of Character Guess to play on the page, with a note saying what it is */
-  playable?: { note: string };
+  /** Something to try on the page, with a note saying what it is: a round of Character Guess, or "fit" for Uploadable's destinations */
+  playable?: { note: string; game?: "fit" };
   /** Groups of clips. Each group is laid out differently, so the page doesn't read as a grid of identical boxes. */
   groups?: { title: string; layout: "ways" | "return" | "system"; scenes: Scene[] }[];
   /** Said once above the first clip, e.g. "Recorded with demo players." */
