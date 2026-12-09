@@ -112,6 +112,14 @@ export const projectsFr: Record<string, ProjectText> = {
 type ArticleText = Pick<Article, "title" | "date" | "readTime" | "tag" | "excerpt">;
 
 export const articlesFr: Record<string, ArticleText> = {
+  "attention-insight-interview": {
+    title: "Entretien : Chukwuemeka Iheonye sur la clarté, les comportements et l’IA",
+    date: "8 décembre 2026",
+    readTime: "8 min de lecture",
+    tag: "Entretien",
+    excerpt:
+      "Attention Insight m’a demandé ce qui fait réussir un design. Ma réponse : il change ce que font les gens, comme la recherche l’avait prévu. Aussi : dire non aux bonnes idées, et le texte écrit par l’IA qui promettait des quiz que nous n’avions pas. (En anglais.)",
+  },
   "design-for-the-person-holding-the-receipt": {
     title: "Concevoir pour la personne qui a le reçu",
     date: "3 octobre 2026",

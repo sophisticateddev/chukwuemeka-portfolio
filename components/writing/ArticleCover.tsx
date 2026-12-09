@@ -13,6 +13,7 @@ const C = {
 };
 
 const labels: Record<string, string> = {
+  "attention-insight-interview": "A landing page with an attention heatmap glowing over its headline and main button",
   "design-for-the-person-holding-the-receipt": "A receipt passing from one card to another, with a tick on the second",
   "mastering-the-8pt-grid": "A card snapped to an 8-point grid, with 8, 16 and 24 point spacing marked",
   "designing-for-everyone": "Readable text on a high-contrast swatch beside a keyboard focus ring and a Tab key",
@@ -22,6 +23,7 @@ const labels: Record<string, string> = {
 };
 
 const labelsFr: Record<string, string> = {
+  "attention-insight-interview": "Une page d’accueil avec une carte de chaleur de l’attention sur son titre et son bouton principal",
   "design-for-the-person-holding-the-receipt": "Un reçu qui passe d’une fiche à une autre, avec une coche sur la seconde",
   "mastering-the-8pt-grid": "Une carte calée sur une grille de 8 points, avec des espacements de 8, 16 et 24 points indiqués",
   "designing-for-everyone": "Un texte lisible sur un aplat très contrasté, à côté d’un contour de focus clavier et d’une touche Tab",
@@ -70,6 +72,39 @@ const grid8 = (
 );
 
 const art: Record<string, JSX.Element> = {
+  "attention-insight-interview": (
+    <g>
+      {/* landing page */}
+      <rect x="70" y="30" width="260" height="190" rx="14" fill={C.raised} stroke={C.line} />
+      <circle cx="90" cy="48" r="4" fill={C.control} />
+      <rect x="236" y="44" width="76" height="8" rx="4" fill={C.line} />
+      <rect x="94" y="84" width="150" height="14" rx="7" fill={C.ink} />
+      <rect x="94" y="106" width="110" height="14" rx="7" fill={C.ink} />
+      <rect x="94" y="132" width="170" height="6" rx="3" fill={C.muted} opacity="0.6" />
+      <rect x="94" y="144" width="140" height="6" rx="3" fill={C.muted} opacity="0.6" />
+      <rect x="94" y="168" width="84" height="26" rx="13" fill={C.ink} />
+      <rect x="248" y="150" width="62" height="52" rx="8" fill={C.line} />
+      {/* attention heatmap */}
+      <g fill={C.accent}>
+        <ellipse cx="160" cy="100" rx="78" ry="30" opacity="0.14" />
+        <ellipse cx="150" cy="98" rx="46" ry="18" opacity="0.22" />
+        <ellipse cx="136" cy="181" rx="48" ry="22" opacity="0.16" />
+        <ellipse cx="136" cy="181" rx="24" ry="11" opacity="0.3" />
+      </g>
+      {/* gaze path */}
+      <g stroke={C.accent} strokeWidth="1.5" fill="none">
+        <path d="M120 92 L196 98 L136 181" strokeDasharray="4 4" />
+      </g>
+      {[[120, 92, "1"], [196, 98, "2"], [136, 181, "3"]].map(([x, y, n]) => (
+        <g key={n as string}>
+          <circle cx={x as number} cy={y as number} r="9" fill={C.accent} />
+          <text x={x as number} y={(y as number) + 3.5} textAnchor="middle" fontFamily="monospace" fontSize="10" fontWeight="700" fill={C.onaccent}>
+            {n}
+          </text>
+        </g>
+      ))}
+    </g>
+  ),
   "design-for-the-person-holding-the-receipt": (
     <g>
       {/* receipt */}

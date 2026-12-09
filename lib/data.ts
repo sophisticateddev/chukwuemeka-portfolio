@@ -401,11 +401,23 @@ export type Article = {
   excerpt: string;
   /** Set for articles published elsewhere; omit for articles hosted on this site */
   url?: string;
-  source?: "Medium";
+  source?: "Medium" | "Attention Insight";
 };
 
 // Newest first. On-site article bodies live in content/articles/<slug>.tsx.
 export const articles: Article[] = [
+  {
+    id: 10,
+    slug: "attention-insight-interview",
+    title: "Interview: Chukwuemeka Iheonye on Clarity, Behaviour and AI",
+    date: "December 8, 2026",
+    readTime: "8 min read",
+    tag: "Interview",
+    excerpt:
+      "Attention Insight asked me what makes a design succeed. My answer: it changes what people do, the way research said it would. Plus saying no to good ideas, and the AI copy that promised quizzes we didn’t have.",
+    url: "https://attentioninsight.com/chukwuemeka-iheonye-on-product-design-ai/",
+    source: "Attention Insight",
+  },
   {
     id: 9,
     slug: "design-for-the-person-holding-the-receipt",
